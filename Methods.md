@@ -55,3 +55,5 @@ Producer functions are implemented from the Saul interface located in Saul.java.
 
 ##Display.java
 ###Constructor
+* **public Display(android.view.Display source, Context displayContext, Device device)**
+ * This constructor builds a display object based on a Device, android Display, and the Context of said android Display.  The superDevice field is set to the corresponding device argument.  Since stereoscopic 3D is not a widespread Android API value yet, the value is currently defaulted to 0 for the isStereoscopicEnabled field.  A new Configuration object is then created using the displayContext's getResources().getConfiguration() call, and a new int is created calling the source argument's getRotation() method.  The value of rotation and configuration are then compared to determine and set the nativeRotation, currentRotation, and rotationPreference of the new Display device.  Additionally, a new DisplayMetrics object is created, and the source argument's API 17+ (Jelly Bean MR1) call getRealMetrics() is made to populate the metrics object.  The now filled metrics object is used to set the Display's DPI and scale variables.
