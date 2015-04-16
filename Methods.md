@@ -42,8 +42,11 @@ Producer functions are implemented from the Saul interface located in Saul.java.
 
 ##Device.java
 ###Constructor
+* **public Device(InputDevice idvice)**
+ * This constructor builds a new Device based on a provided InputDevice.  The controller/display index values are both set to 0, but may be changed later in a producer function call from a Cylon object.  The device's name field is grabbed from idvice's getName() method, while the id field is grabbed from the getId() function.  If the current system is on KitKat or later, the vendorID is retrieved using getVendorId() from the idvice object, otherwise the value is set to 0.  Several "boolean" integer values that are held over from other Final Five platforms are initialized to 0  (with the exception of isEnabled, which is set to 1).  The idvice object's returning value for getSources() is then inspected using bit-wise operations and if-logic to determine the nature of the device to set its deviceType field based on the capabilities retrieved in the sources mask.  
 
-###Producers
+* **public Device(android.view.Display display)**
+ * This constructor builds a new Device object using an android.view.Display object.  The device's displayIndex is again set to 0, but may be changed later at run-time to map to an appropriate index in a Cylon's displays list.  More unavailable fields are set to 0 (with isEnabled again set to 1).  The device's name is set to the display's getName() value, and the id the set to the display's getDisplayId() value.  Since this constructor is specifically based on Display objects, the deviceType is defaulted to 8 (the value mapped to display for the Device class).  If the id value is found to be equal to the value of android.view.Display.DEFAULT_DISPLAY, the isDefault "boolean" is set to 1, otherwise, it is defaulted to 0.
 
 ##Controller.java
 ###Constructor
@@ -52,5 +55,3 @@ Producer functions are implemented from the Saul interface located in Saul.java.
 
 ##Display.java
 ###Constructor
-
-###Producers
