@@ -35,3 +35,6 @@ Traditional package-info file that declares the name for com.mindaptiv.saul with
 _"Why won't it read!?" - Steve Jobs, South Park_  
 
 Standard Github generated readme file with a basic mission statement and links to [documentation](https://github.com/mindaptiv/foster/wiki/home) and contact information.
+
+##LICENSE.txt
+Traditional MIT license file, added via addalicense.com
