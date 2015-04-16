@@ -13,7 +13,9 @@ _"I'll save it for a special occasion," - Saul Tigh_
 Saul.java contains the public Saul interface, with a list of producer function names and a key event handler for other classes (like Cylon.java) to implement.  Realistically this could all be relocated into Cylon.java, but a file with the name "Saul" was kept to stick with the Final Five naming convention with an actual source code file.
 
 ##Device.java
+Device.java contains the class declaration of a Java version of the deviceStruct found in Cylon.h, similar to how Cylon.java contains a Java version of cylonStruct.  Multiple constructors are present to allow the building of a Device object based on different types of Android objects.
 
+##Controller.java
 
 
 
