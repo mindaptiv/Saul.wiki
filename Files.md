@@ -18,6 +18,9 @@ Saul.java contains the public Saul interface, with a list of producer function n
 Device.java contains the class declaration of a Java version of the deviceStruct found in Cylon.h, similar to how Cylon.java contains a Java version of cylonStruct.  Multiple constructors are present to allow the building of a Device object based on different types of Android objects.
 
 ##Controller.java
-Controller.java contains the class translation of an additional Java translation of the pre-existing controllerStruct found in Cylon.h.  In this context Controller refers exclusively to gamepads.
+Controller.java contains the class translation of the pre-existing controllerStruct found in Cylon.h.  In this context Controller refers exclusively to gamepads.
 
 ##Display.java
+Display.java contains the class translation of the pre-existing displayStruct found in Cylon.h.  
+
+##Mouse.java
