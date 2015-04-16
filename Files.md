@@ -38,3 +38,6 @@ Standard Github generated readme file with a basic mission statement and links t
 
 ##LICENSE.txt
 Traditional MIT license file, added via addalicense.com
+
+##.gitignore
+Traditional .gitignore for a Java/Android project.
