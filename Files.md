@@ -5,7 +5,7 @@ _"By your command," - Cylon Centurion_
 The Cylon header contains [structure definitions](https://github.com/mindaptiv/Saul/wiki/Structures) for several container types, and is meant to be platform agnostic and duplicated across all platforms for the [Final Five Project](https://github.com/mindaptiv/Saul/wiki/About).  For that reason, this header avoids utilizing any Windows specific class definitions or includes.  
 
 ##Cylon.java
-_*eye moves back and forth* - Cylon Centurion_
+_* eye moves back and forth * - Cylon Centurion_
 
 Cylon.java contains the Java version of the native code cylonStruct structure found in Cylon.h.  All variables are represented using Java versions of classes to allow for fast interface between this class and the Android/Java API's.  The file also contains specific implementations of the methods listed in Saul.java that are tuned specifically to the Cylon class.
 
