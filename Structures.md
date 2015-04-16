@@ -300,3 +300,24 @@ mouseStruct stores a pooled set of data on the capabilities of all attached/dete
  * _True if any of the attached mice have a horizontal wheel, false otherwise_
 * **uint32_t maxNumberOfButtons**
  * _The number of buttons found on the detected/attached mouse with the most buttons_
+
+#Classes
+##Cylon.java
+###Cylon
+The Cylon class is a Java translation of the native code cylonStruct.  All fields and their associated values/meanings are carried over.
+
+##Device.java
+###Device
+The Device class is a Java translation of the native code deviceStruct.  All fields and their associated values/meanings are carried over.
+
+##Display.java
+###Display
+The Display class is a Java translation of the native code displayStruct.  All fields and their associated values/meanings are carried over.
+
+##Controller.java
+###Controller
+The Controller class is a Java translation of the native code controllerStruct.  All fields and their associated values/meanings are carried over.
+
+##Mouse.java
+###Mouse
+The Mouse class is a Java translation of the native code mouseStruct.  All fields and their associated values/meanings are carried over, currently unused.
