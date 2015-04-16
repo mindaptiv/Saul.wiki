@@ -24,3 +24,7 @@ Controller.java contains the class translation of the pre-existing controllerStr
 Display.java contains the class translation of the pre-existing displayStruct found in Cylon.h.  
 
 ##Mouse.java
+Mouse.java contains the class translation of the pre-existing mouseStruct found in Cylon.h.  This file is currently unused.
+
+##package-info.java
+Traditional package-info file that declares the name for com.mindaptiv.saul with some minor documentation explaining the purpose of the package, and the authorship.
