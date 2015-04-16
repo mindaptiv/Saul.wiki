@@ -306,6 +306,9 @@ mouseStruct stores a pooled set of data on the capabilities of all attached/dete
 ###Cylon
 The Cylon class is a Java translation of the native code cylonStruct.  All fields and their associated values/meanings are carried over.
 
+###CpuFilter
+An inner class in Cylon's produceProcessorInfo() function.  Implements the FileFilter interface to help distinguish files that contain the pattern "cpu[0-9]+" within the provided filepath of its accept() method.  Return's true if the file name in a given directory matches, and false otherwise.
+
 ##Device.java
 ###Device
 The Device class is a Java translation of the native code deviceStruct.  All fields and their associated values/meanings are carried over.
