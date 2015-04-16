@@ -28,3 +28,10 @@ Mouse.java contains the class translation of the pre-existing mouseStruct found 
 
 ##package-info.java
 Traditional package-info file that declares the name for com.mindaptiv.saul with some minor documentation explaining the purpose of the package, and the authorship.
+
+#Saul
+##README.md
+![steve-jobs-in-south-park-3](https://cloud.githubusercontent.com/assets/2531841/6560175/a7fec7ba-c64d-11e4-8af9-389691739973.jpg)  
+_"Why won't it read!?" - Steve Jobs, South Park_  
+
+Standard Github generated readme file with a basic mission statement and links to [documentation](https://github.com/mindaptiv/foster/wiki/home) and contact information.
