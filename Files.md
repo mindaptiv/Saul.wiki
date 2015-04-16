@@ -1,9 +1,11 @@
+#Native Code
 ##Cylon.h
 ![centurion](https://cloud.githubusercontent.com/assets/2531841/6560109/354b9996-c64d-11e4-9b17-1e6865cd2378.png)  
 _"By your command," - Cylon Centurion_  
 
 The Cylon header contains [structure definitions](https://github.com/mindaptiv/Saul/wiki/Structures) for several container types, and is meant to be platform agnostic and duplicated across all platforms for the [Final Five Project](https://github.com/mindaptiv/Saul/wiki/About).  For that reason, this header avoids utilizing any Windows specific class definitions or includes.  
 
+#com.mindaptiv.saul
 ##Cylon.java
 Cylon.java contains the Java version of the native code cylonStruct structure found in Cylon.h.  All variables are represented using Java versions of classes to allow for fast interface between this class and the Android/Java API's.  The file also contains specific implementations of the methods listed in Saul.java that are tuned specifically to the Cylon class.
 
@@ -16,6 +18,6 @@ Saul.java contains the public Saul interface, with a list of producer function n
 Device.java contains the class declaration of a Java version of the deviceStruct found in Cylon.h, similar to how Cylon.java contains a Java version of cylonStruct.  Multiple constructors are present to allow the building of a Device object based on different types of Android objects.
 
 ##Controller.java
+Controller.java contains the class translation of an additional Java translation of the pre-existing controllerStruct found in Cylon.h.  In this context Controller refers exclusively to gamepads.
 
-
-
+##Display.java
