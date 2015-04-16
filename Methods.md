@@ -39,6 +39,9 @@ Producer functions are implemented from the Saul interface located in Saul.java.
 * **public void testLog()**
  * This function is used primarily for debugging the project via LogCat in eclipse, etc.  Using the android.util.Log class, the function logs the values for all the fields of the Cylon, including all of its various detected device objects.  
 
+###File Filter
+* **public boolean accept(File pathname)**
+ * This function belongs to the inner-class of produceProcessorInfo(), CpuFilter (which implements the FileFilter interface).  This method checks if the path to the file matches the pattern "cpu[0-9]+", and returns true if yes, and false otherwise.
 
 ##Device.java
 ###Constructor
