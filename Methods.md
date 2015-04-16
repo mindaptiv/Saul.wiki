@@ -47,8 +47,8 @@ Producer functions are implemented from the Saul interface located in Saul.java.
 
 ##Controller.java
 ###Constructor
-
-###Producers
+* **public Controller(Device superDevice, InptuDevice idevice)**
+ * This constructor initializes a new Controller object.  The superDevice field is set from the superDevice argument passed in.  The buttons and packetNumber fields are both initialized to 0, while the userIndex (if the current operating system is detected to be KitKat/API 19 or later) is set using the idvice objec'ts getControllerNumber() method.  Otherwise, the userIndex is defaulted to 0.
 
 ##Display.java
 ###Constructor
