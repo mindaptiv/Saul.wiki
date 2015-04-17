@@ -11,8 +11,8 @@ The Cylon header contains [structure definitions](https://github.com/mindaptiv/S
 Cylon.java contains the Java version of the native code cylonStruct structure found in Cylon.h.  All variables are represented using Java versions of classes to allow for fast interface between this class and the Android/Java API's.  The file also contains specific implementations of the methods listed in Saul.java that are tuned specifically to the Cylon class.
 
 ##Saul.java
+![saul](https://cloud.githubusercontent.com/assets/2531841/7209375/6c76a3f8-e505-11e4-8043-6fa1d1f1be33.jpg)
 _"I'll save it for a special occasion," - Saul Tigh_
-
 Saul.java contains the public Saul interface, with a list of producer function names and a key event handler for other classes (like Cylon.java) to implement.  Realistically this could all be relocated into Cylon.java, but a file with the name "Saul" was kept to stick with the Final Five naming convention with an actual source code file.
 
 ##Device.java
