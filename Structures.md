@@ -168,6 +168,15 @@ deviceStruct acts as a container for holding specific information for a detected
     * _9 = mouse_
     * _10 = keyboard_
     * _11 = controller_
+    * _12 = touchscreen_
+    * _13 = touch pad_
+    * _14 = trackball_
+    * _15 = stylus_
+    * _16 = position_
+    * _17 = _
+    * _18 = _
+    * _19 = _
+    * _20 = _
 * **uint32_t displayIndex**
  * _denotes the index of this deviceStruct's corresponding displayStruct IFF its type is equal to 8, otherwise the value is defaulted to zero_
 * **uint32_t controllerIndex**
