@@ -173,10 +173,11 @@ deviceStruct acts as a container for holding specific information for a detected
     * _14 = trackball_
     * _15 = stylus_
     * _16 = position_
-    * _17 = _
-    * _18 = _
-    * _19 = _
-    * _20 = _
+    * _17 = storage_
+    * _18 = rumble_
+    * _19 = sensor_
+    * _20 = bluetooth radio_
+
 * **uint32_t displayIndex**
  * _denotes the index of this deviceStruct's corresponding displayStruct IFF its type is equal to 8, otherwise the value is defaulted to zero_
 * **uint32_t controllerIndex**
