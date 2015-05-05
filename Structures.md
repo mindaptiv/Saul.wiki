@@ -330,7 +330,15 @@ mouseStruct stores a pooled set of data on the capabilities of all attached/dete
 #Classes
 ##Cylon.java
 ###Cylon
-The Cylon class is a Java translation of the native code cylonStruct.  All fields and their associated values/meanings are carried over.
+The Cylon class is a Java translation of the native code cylonStruct.  All fields and their associated values/meanings are carried over  with the following exceptions:
+* **Integer testMask**
+ * _this field is used for testing purposes only in the Java side of Saul_
+* **Integer keycode**
+ * _this field is used for handling key events for setting the state of a Controller before exporting it to native code_
+* **Context context**
+ * _this field is passed to the constructor of a new Cylon by the calling application, this allows the Cylon to access various system services, etc. to retrieve information about the device and user._
+* **Application app**
+ * _this field is passed to the constructor of a new Cylon by the calling application, this allows the Cylon to access various fields of the application without having to communicate back and forth at run time. _
 
 ###CpuFilter
 An inner class in Cylon's produceProcessorInfo() function.  Implements the FileFilter interface to help distinguish files that contain the pattern "cpu[0-9]+" within the provided filepath of its accept() method.  Return's true if the file name in a given directory matches, and false otherwise.
@@ -341,11 +349,17 @@ The Device class is a Java translation of the native code deviceStruct.  All fie
 
 ##Display.java
 ###Display
-The Display class is a Java translation of the native code displayStruct.  All fields and their associated values/meanings are carried over.
+The Display class is a Java translation of the native code displayStruct.  All fields and their associated values/meanings are carried over with the following exceptions: 
+* **float resolutionScale**
+ * _This field is a float decimal instead of a percentage int in the Java space, and is no longer mapped to specific values like in WinRT for Foster._  
 
 ##Controller.java
 ###Controller
-The Controller class is a Java translation of the native code controllerStruct.  All fields and their associated values/meanings are carried over.
+The Controller class is a Java translation of the native code controllerStruct.  All fields and their associated values/meanings are carried over with the following exceptions:
+* **Trigger and Thumbstick values**
+ * _These fields are now Float decimal types instead of ints and follow ranges of -1.0 to 1.0_
+* **Integer keycode**
+ * _This field is used for key listening to help set the state of a given controller before passing it to native code._
 
 ##Mouse.java
 ###Mouse
