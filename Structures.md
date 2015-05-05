@@ -374,7 +374,7 @@ The Sensor class is a Java pre-translation of the native code sensorStruct (not 
 * **Device superDevice**
  * _The Device object that maps to this Sensor, contains more general information about the Sensor as a device._
 
-#####Data
+####Data
 * **Integer minDelay**
  * _The minimum delay allowed between two events, measured in microseconds.  This value may also be 0 if the sensor only returns new data when actively observing a change in its readings._
 * **Integer type**
