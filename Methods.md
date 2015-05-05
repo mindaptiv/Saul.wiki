@@ -83,6 +83,27 @@ The HashSet is then converted into a String Array, and a loop is run on the cont
 * **public Device(android.view.Display display)**
  * This constructor builds a new Device object using an android.view.Display object.  The device's displayIndex is again set to 0, but may be changed later at run-time to map to an appropriate index in a Cylon's displays list.  More unavailable fields are set to 0 (with isEnabled again set to 1).  The device's name is set to the display's getName() value, and the id the set to the display's getDisplayId() value.  Since this constructor is specifically based on Display objects, the deviceType is defaulted to 8 (the value mapped to display for the Device class).  If the id value is found to be equal to the value of android.view.Display.DEFAULT_DISPLAY, the isDefault "boolean" is set to 1, otherwise, it is defaulted to 0.
 
+* **public Device(String path, boolean isDefault)**
+ * This constructor builds a new Device object using a path to a storage location and a boolean value denoting the path is the default storage location for the system.  The device's storageIndex field is set to 0, but may change later in run-time to map to an appropriate index in the Cylon's storages list.  More unavailable fields are set to default values unavailable in this context (storage devices).  The deviceType is hard coded to 17, the Final Five mapping for storage devices.  Finally the isDefault value is set depending on the value of the boolean argument passed into the constructor.
+
+* **public Device()**
+ * This constructor builds a new Device object for the system rumble/vibrate motor.  The name is hard coded to "System Rumble Service" and the deviceType is hard coded to 18, the Final Five mapping for rumble devices.  All other fields are set to default values.
+
+* **public Device(boolean enabled)**
+ * This constructor builds a new Device object using a boolean denoting if the system's GPS provider service is enabled.  The deviceType is hard coded to 7, the Final Five mapping for location aware devices.  The name field is hard coded to "System GPS Service", and the isEnabled field is set depending on the value of the boolean passed into the constructor.  All other fields are set to default values.
+
+* **public Device(android.hardware.Sensor sensor, Integer defaulty)**
+ * This constructor builds a new Device object using an Android Sensor and Integer value for the sensor's status as the default for its given type on the current system.  The sensorsIndex field is zeroed out, but may change later in run-time to map to a Sensor in the calling Cylon's sensors' LinkedList.  The deviceType field is hard coded to 19, the Final Five mapping for sensor device.  The name field is retrieved via the Android Sensor's getName() method, and the isDefault value is set to the defaulty field's value.  All other fields are set to default values.
+
+* **public Device(int id, CameraInfo info)**
+ * This constructor builds a new Device object using an int and CameraInfo object.  The deviceType is hard coded to 5, the Final Five value for video capture device.  The panelLocation value is set based on the value of the info argument's facing field, and the orientation field is copied from the same field of the info object.  The name field is set to the value "Camera " concatenated with the passed in id argument, which is also used for the id field of the Device.  All other fields are set to default values.
+
+* **public Device(int id, CameraCharacteristics info, String name)**
+ * This constructor builds a new Device using an int, String and CameraCharacteristics (for Lollipop and later devices).  The deviceType field is hard coded to 5, the Final Five mapping for video capture.  If the device is running Lollipop or newer, the panelLocation field is set based on the LENS_FACING field of the info argument, and the orientation is set based on the SENSOR_ORIENTATION field of the info argument.  The name is hard coded to "Camera " concatenated with the name argument, and the id field is copied from the id argument.  All other fields are set to default values.
+
+* **public Device(BluetoothAdapter adapter)**
+ * This constructor builds a new Device using the BluetoothAdapter class.  Since the way we retrieve the adapter is via the getDefaultAdapter() method in Cylon.java, the isDefault field is set to 1.  The value of isEnabled is set based on the value of the adapter's isEnabled() method.  The name field is copied from the adapter's getName() method, while the id field is copied from the adapter's getAddress() method.  The deviceType is hard coded to 20, the Final Five mapping for Bluetooth Radio.  All other fields are set to default values.
+
 ##Controller.java
 ###Constructor
 * **public Controller(Device superDevice, InptuDevice idevice)**
