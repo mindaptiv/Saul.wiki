@@ -8,7 +8,7 @@ Standard constructors for creating new instances of the appropriate classes.
 ###Producers 
 Producer functions are implemented from the Saul interface located in Saul.java.  These functions make calls to Java and Android API's to get relevant user, OS, and hardware information.  After retrieving this information, these functions format, and store the data in the calling Cylon object.
 * **pubic void produceUsername(Cylon saul)**
- * Currently unused.
+ * This producer uses the Cylon's Application member variable to retrieve a ContentResolver object, and then queries the ContactsContract.Profile object of the device for its CONTENT_URI field, storing this data in a Cursor object.  If the Cursor's count value is positive, the Cursor is moved to the first value and the username is retrieved from the appropriate column using the DISPLAY_NAME_PRIMARY key.  The value is then copied into the Cylon's username field.  If the Cursor's count is not a positive integer, the Cylon's username is given a default value of "0".  At the end of the call, the Cursor object is closed just before returning.
 
 * **public void produceDeviceName()**
  * This function sets the calling Cylon's deviceName field to the retrieved value from Android's android.os.Build.MODEL variable.
