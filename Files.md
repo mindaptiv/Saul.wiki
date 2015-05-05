@@ -32,7 +32,6 @@ Camera.java contains the class definition of a simple container for holding prop
 ###Cylon.h
 ![centurion](https://cloud.githubusercontent.com/assets/2531841/6560109/354b9996-c64d-11e4-9b17-1e6865cd2378.png)  
 _"By your command," - Cylon Centurion_  
-
 The Cylon header contains [structure definitions](https://github.com/mindaptiv/Saul/wiki/Structures) for several container types, and is meant to be platform agnostic and duplicated across all platforms for the [Final Five Project](https://github.com/mindaptiv/Saul/wiki/About).  For that reason, this header avoids utilizing any Windows specific class definitions or includes. This code is not currently tracked in the repo, but will be added in Milestone 2: Marrow. 
 
 #Saul
