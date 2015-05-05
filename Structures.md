@@ -107,7 +107,13 @@ cylonStruct acts as a container for holding user profile information, system set
 
 ####Memory
 * **uint64_t memoryBytes**
- * _the minimum supported RAM size (in bytes) for WinRT_
+ * _the total installed RAM in bytes_
+* **uint64_t threshold**
+ * _the amount of RAM in bytes that signifies the device is running low on memory_
+* **uint64_t bytesAvails**
+ * _the amount of RAM free in bytes_
+* **Integer lowMemory**
+ * _a value of 1 denotes that the device is running low on memory, otherwise the value is set to 0_
 * **uint32_t osArchitecture**
  * _operating system bit-level architecture, current supported values are:_
    * _32 = 32-bit OS_
@@ -142,6 +148,10 @@ cylonStruct acts as a container for holding user profile information, system set
  * _doubly linked list filled with nodes of type [displayStruct](https://github.com/mindaptiv/Foster/wiki/Structures#struct-displaystruct), for holding all detected displays' metadata_
 * **std::list<struct controllerStruct> controllers**
  * _doubly linked list filled with nodes of type [controllerStruct](https://github.com/mindaptiv/Foster/wiki/Structures#struct-controllerstruct), for holding all detected controller's metadata_
+* **std::list<struct storageStruct> storages**
+ * _doubly linked list filled with nodes of type storageStruct_
+* **std::list<struct sensorStruct> sensors**
+ * _doubly linked list filled with nodes of type sensorsStruct_
 * **struct mouseStruct mice**
  * _holds pooled metadata for all detected mice in a singular container_
 
@@ -182,6 +192,10 @@ deviceStruct acts as a container for holding specific information for a detected
  * _denotes the index of this deviceStruct's corresponding displayStruct IFF its type is equal to 8, otherwise the value is defaulted to zero_
 * **uint32_t controllerIndex**
  * _denotes the index of this deviceStruct's corresponding controllerStruct IFF its type is equal to 11, otherwise the value is defaulted to zero_
+* **uint32_t sensorsIndex**
+ * _denotes the index of this struct's corresponding sensorStruct IFF its type is equal to 19, otherwise the value is defaulted to zero_
+* **uint32_t storageIndex**
+ * _denotes the index of this struct's corresponding storageStruct IFF its type is equal to 17, otherwise the value is defaulted to zero_
 
 ####Location
 * **uint32_t panelLocation**
