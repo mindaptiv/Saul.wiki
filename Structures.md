@@ -198,6 +198,8 @@ deviceStruct acts as a container for holding specific information for a detected
  * _denotes the index of this struct's corresponding storageStruct IFF its type is equal to 17, otherwise the value is defaulted to zero_
 
 ####Location
+* **uint32_t orientation**
+ * _for cameras, denotes the orientation of the device IFF its type is equal to 5, otherwise defaults to 0.  While not yet implemented, this will also extend to devices of type 8 (display) later on._
 * **uint32_t panelLocation**
  * _for built in devices, such as laptop webcams, this value denotes the location of the device on the computer, supported values are:_
    * _0 = error/invalid/unknown_
