@@ -49,7 +49,11 @@ The HashSet is then converted into a String Array, and a loop is run on the cont
 * **public void produceSensors()**
  * This producer utilizes the Cylon's context field to retrieve a new SensorManager object from the current system.  The manager then populates a List of type android.hardware.Sensor objects with all of the sensors available at run-time.  The list is then iterated over, each sensor is checked if it is the default for its given type on the device, and then both the sensor and the confirmation of default/not default are used to create new Device and new com.mindaptiv.saul.Sensor objects.  The two objects are then stored in their respective LinkedLists for the calling Cylon, and are mapped to each other via the Device object's sensorsIndex field.
 
+* **public void  produceCameras()**
+ * This producer runs differently depending on the version of Android present on the device.  For older devices (pre-Lollipop), the original Camera class is used.  An integer value is retrieved for the amount of camera's present on the device, and then a new CameraInfo object is populated for information about each camera based on the original integer.  A new Device object is then created based on this information and stored in the calling Cylon's detectedDevices LinkedList.  
+For devices running Lollipop (or newer), the Cylon's context field is used to retrieve the system's CameraManager service.  The manager populates a String array of camera ID's, and for each value in this array, a new CameraCharacteristics is retrieved and used to create a new Device object, which is finally stored in the calling Cylon's detectedDevices LinkedList.  If a CameraAccessException occurs for this version of the method, the function returns immediately.
 
+* **public void produceBluetoothDevices()**
 
 ###Key Listener
 * **public boolean handleKeyEvent(KeyEvent event)**
