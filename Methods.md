@@ -7,32 +7,46 @@ Standard constructors for creating new instances of the appropriate classes.
 
 ###Producers 
 Producer functions are implemented from the Saul interface located in Saul.java.  These functions make calls to Java and Android API's to get relevant user, OS, and hardware information.  After retrieving this information, these functions format, and store the data in the calling Cylon object.
-* **pubic void produceUsername(Cylon saul)**
- * This producer uses the Cylon's Application member variable to retrieve a ContentResolver object, and then queries the ContactsContract.Profile object of the device for its CONTENT_URI field, storing this data in a Cursor object.  If the Cursor's count value is positive, the Cursor is moved to the first value and the username is retrieved from the appropriate column using the DISPLAY_NAME_PRIMARY key.  The value is then copied into the Cylon's username field.  If the Cursor's count is not a positive integer, the Cylon's username is given a default value of "0".  At the end of the call, the Cursor object is closed just before returning.
 
-* **public void produceDeviceName()**
- * This function sets the calling Cylon's deviceName field to the retrieved value from Android's android.os.Build.MODEL variable.
+* **public void produceBluetoothDevices()**
+ * This producer creates a new BluetoothAdapter object via the class' getDefaultAdapter() method.  If no adapter is found, the function returns immediately.  Otherwise, a new Device object is created for the Bluetooth radio, and stored in the calling Cylon's detectedDevices LinkedList.  If the radio is disabled, the function will also return immediately.  Otherwise, a Set of type BluetoothDevice is populated using the adapter's getBondedDevices() method.  If the Set has at least one item inside of it, the device name and address are logged for testing.
+
+* **public void  produceCameras()**
+ * This producer runs differently depending on the version of Android present on the device.  For older devices (pre-Lollipop), the original Camera class is used.  An integer value is retrieved for the amount of camera's present on the device, and then a new CameraInfo object is populated for information about each camera based on the original integer.  A new Device object is then created based on this information and stored in the calling Cylon's detectedDevices LinkedList.  
+For devices running Lollipop (or newer), the Cylon's context field is used to retrieve the system's CameraManager service.  The manager populates a String array of camera ID's, and for each value in this array, a new CameraCharacteristics is retrieved and used to create a new Device object, which is finally stored in the calling Cylon's detectedDevices LinkedList.  If a CameraAccessException occurs for this version of the method, the function returns immediately.
 
 * **public void produceDateTime()**
  * This function creates a new java.util.Date object, java.util.GregorianCalendar object, and java.util.TimeZone object.  The Cylon's dst value is set based on the time zone's inDaylightTime() result.  The minutes-based timeZone value of the Cylon is calcualted by dividing the zone's getRawOffset() by 60,000, while the string-based timeZone value is retrieved using the TimeZOne getDisplayName() call.  The day, date, month, year, milliseconds, seconds, minutes and years values are pulled from the calendar object and then error checked before being stored.
 
-* **public void produceProcessorInfo()**
- * This function set the Cylon's architecture value to the result of System.getProperty("os.arch"), with a default value of "0" if nothing is located.  Variables that were present in the original cylonStruct that could not be retrieved in the Java/Android API's are set to 0 as a default/placeholder.  To retrieve the hertz of the CPU, a RandomAccessFile is created that reads from the file handler for "cpuinfo_max_freq".  When reading is completed, teh file is closed, and the value is converted from Kilohertz to Hertz (with a default value of 0.0f if any exceptions are thrown).  An inner-class, CpuFilter (based on FileFilter interface), is used to inspect the files found in the directory "sys/devices/system/cpu/", with the filter applied, the code counts how many resulting files are available and uses this count to set the number of cores/processorCount for the calling Cylon.  If an exception occurs, the value defaults to 1.
-
-* **public void produceMemoryInfo()**
- * The 32/64 value of the Cylon's osArchitecture field is set by calling System.getProperty("sun.arch.data.model").  If the string is found to be either "32" or "64", the Cylon's value is set accordingly, defaulting to 0 in all other cases.  Using the system Context passed to the Cylon, an ActivityManager instance is created, which popualtes a new MemoryInfo object with specs on the system's memory.  The producer then saves the total memory/available memory/low memory threshold values in bytes, as well as a true/false value for if the memory is running low at that point in execution.
-
 * **public void produceDevices()**
  * A wrapper function for calling all other device related producers.  The calling Cylon's LinkedLists's for Device, Controllers, and Displays are all initialized at the start, and its detectedDeviceCount is set to the size of the detectedDevices list at the end of the function.  Due to key functionality not being present until Android API 17, produceDisplayDevices() is not called unless if the current OS is detected to be running API 17+.  
 
-* **public void produceInputDevices()**
- * The InputDevice method getDeviceIds() is first called to retrieve an array of ids for all available/attached InputDevices to the current system.  A second array, of type InputDevice, is then created based on the count of returned id's.  A for loop is then run over the count of returned id's, initializing the InputDevice at each index of the array for each id found, as well as creating a new saul.mindaptiv.com.Device object is also created based on the new InputDevice object and added to the Cylon's list of Devices.  If that Device object's type is determined to be 11 (the value associated with being a controller/gamepad), a new Controller is created based on the Device and InputDevice objects for that gamepad, and the Controller is inserted into the Cylon's controllers list (while the corresponding Device object's controllerIndex field is updated to match the index of the Controller object in the controllers list, to help map between the two lists for the two objects representing the same gamepad).  
+* **public void produceDeviceName()**
+ * This function sets the calling Cylon's deviceName field to the retrieved value from Android's android.os.Build.MODEL variable.
 
 * **public void produceDisplayDevices()**
  * Note: This code should only be run when on API level 17+ (Jelly Bean MR1).  If the calling operating system passes this call, a new DisplayManager object is created via the Cylon's context field (using Context.getSystemService(Context.DISPLAY_SERVICE)).  This manager then calls getDisplays() to populate an array of android.view.Display objects (this array is referred to as displaysies).  A for loop is then run over the length of displaysies.  Within this loop, a new Context object is created for each android.view.Display object.  For each Display object, a new Device and com.mindaptiv.saul.Display is also created, and added into the calling Cylon's list of detected devices and detected displays list, with the displayIndex of the Device object set to that Display's location in the displays list to help map between the two objects representing the same monitor.
 
+* **public void produceGPS()**
+ * This producer utilizes the Cylon's context field to retrieve a new LocationManager object from the current system.  An ArrayList of type String is then populated with all of the location providers available to the LocationManager object.  If the list contains a provider equal to the LocationManager's value for its GPS_PROVIDER field, a boolean is set based on if that provider is enabled, then a new Device object is created for the GPS functionality of the Device, and stored in the detectedDevices LinkedList of the calling Cylon.
+
+* **public void produceInputDevices()**
+ * The InputDevice method getDeviceIds() is first called to retrieve an array of ids for all available/attached InputDevices to the current system.  A second array, of type InputDevice, is then created based on the count of returned id's.  A for loop is then run over the count of returned id's, initializing the InputDevice at each index of the array for each id found, as well as creating a new saul.mindaptiv.com.Device object is also created based on the new InputDevice object and added to the Cylon's list of Devices.  If that Device object's type is determined to be 11 (the value associated with being a controller/gamepad), a new Controller is created based on the Device and InputDevice objects for that gamepad, and the Controller is inserted into the Cylon's controllers list (while the corresponding Device object's controllerIndex field is updated to match the index of the Controller object in the controllers list, to help map between the two lists for the two objects representing the same gamepad).  
+
+* **public void produceMemoryInfo()**
+ * The 32/64 value of the Cylon's osArchitecture field is set by calling System.getProperty("sun.arch.data.model").  If the string is found to be either "32" or "64", the Cylon's value is set accordingly, defaulting to 0 in all other cases.  Using the system Context passed to the Cylon, an ActivityManager instance is created, which popualtes a new MemoryInfo object with specs on the system's memory.  The producer then saves the total memory/available memory/low memory threshold values in bytes, as well as a true/false value for if the memory is running low at that point in execution.
+
+* **public void produceProfileImage()**
+ * Not yet implemented.
+
 * **public void producePrintingDevices()**
  * Currently unused/commented out.  A preliminary function for creating a discovery session for printers is in place but has not passed testing/fails.  Requires further development/testing.
+
+* **public void produceProcessorInfo()**
+ * This function set the Cylon's architecture value to the result of System.getProperty("os.arch"), with a default value of "0" if nothing is located.  Variables that were present in the original cylonStruct that could not be retrieved in the Java/Android API's are set to 0 as a default/placeholder.  To retrieve the hertz of the CPU, a RandomAccessFile is created that reads from the file handler for "cpuinfo_max_freq".  When reading is completed, teh file is closed, and the value is converted from Kilohertz to Hertz (with a default value of 0.0f if any exceptions are thrown).  An inner-class, CpuFilter (based on FileFilter interface), is used to inspect the files found in the directory "sys/devices/system/cpu/", with the filter applied, the code counts how many resulting files are available and uses this count to set the number of cores/processorCount for the calling Cylon.  If an exception occurs, the value defaults to 1.
+
+* **public void produceSensors()**
+ * This producer utilizes the Cylon's context field to retrieve a new SensorManager object from the current system.  The manager then populates a List of type android.hardware.Sensor objects with all of the sensors available at run-time.  The list is then iterated over, each sensor is checked if it is the default for its given type on the device, and then both the sensor and the confirmation of default/not default are used to create new Device and new com.mindaptiv.saul.Sensor objects.  The two objects are then stored in their respective LinkedLists for the calling Cylon, and are mapped to each other via the Device object's sensorsIndex field.
 
 * **pubic void produceStorageDevices()**
  * This function probes the availability of paths with various system environment variables traditionally tied to storage for Android devices.  If nothing is found for Emulated AND External storage, the standard sdcard0 path is stored in a HashSet keeping track of available storage drive paths.  If nothing is found for Emulated BUT something is present for External storage, the value of the System variable "EXTERNAL_STORAGE" is stored in the HashSet.  
@@ -43,24 +57,11 @@ The HashSet is then converted into a String Array, and a loop is run on the cont
 * **public void produceSystemRumble()**
  * This producer utilizes the Cylon's context field to retrieve a new Vibrator object from the current system.  If the object's hasVibrator() method equates to true, a new Device object is created for the rumbler and stored in the Cylon's detectedDevices LinkedList.
 
-* **public void produceGPS()**
- * This producer utilizes the Cylon's context field to retrieve a new LocationManager object from the current system.  An ArrayList of type String is then populated with all of the location providers available to the LocationManager object.  If the list contains a provider equal to the LocationManager's value for its GPS_PROVIDER field, a boolean is set based on if that provider is enabled, then a new Device object is created for the GPS functionality of the Device, and stored in the detectedDevices LinkedList of the calling Cylon.
-
-* **public void produceSensors()**
- * This producer utilizes the Cylon's context field to retrieve a new SensorManager object from the current system.  The manager then populates a List of type android.hardware.Sensor objects with all of the sensors available at run-time.  The list is then iterated over, each sensor is checked if it is the default for its given type on the device, and then both the sensor and the confirmation of default/not default are used to create new Device and new com.mindaptiv.saul.Sensor objects.  The two objects are then stored in their respective LinkedLists for the calling Cylon, and are mapped to each other via the Device object's sensorsIndex field.
-
-* **public void  produceCameras()**
- * This producer runs differently depending on the version of Android present on the device.  For older devices (pre-Lollipop), the original Camera class is used.  An integer value is retrieved for the amount of camera's present on the device, and then a new CameraInfo object is populated for information about each camera based on the original integer.  A new Device object is then created based on this information and stored in the calling Cylon's detectedDevices LinkedList.  
-For devices running Lollipop (or newer), the Cylon's context field is used to retrieve the system's CameraManager service.  The manager populates a String array of camera ID's, and for each value in this array, a new CameraCharacteristics is retrieved and used to create a new Device object, which is finally stored in the calling Cylon's detectedDevices LinkedList.  If a CameraAccessException occurs for this version of the method, the function returns immediately.
-
-* **public void produceBluetoothDevices()**
- * This producer creates a new BluetoothAdapter object via the class' getDefaultAdapter() method.  If no adapter is found, the function returns immediately.  Otherwise, a new Device object is created for the Bluetooth radio, and stored in the calling Cylon's detectedDevices LinkedList.  If the radio is disabled, the function will also return immediately.  Otherwise, a Set of type BluetoothDevice is populated using the adapter's getBondedDevices() method.  If the Set has at least one item inside of it, the device name and address are logged for testing.
-
 * **public void produceUsbDevices()**
  * Not yet implemented.
 
-* **public void produceProfileImage()**
- * Not yet implemented.
+* **pubic void produceUsername(Cylon saul)**
+ * This producer uses the Cylon's Application member variable to retrieve a ContentResolver object, and then queries the ContactsContract.Profile object of the device for its CONTENT_URI field, storing this data in a Cursor object.  If the Cursor's count value is positive, the Cursor is moved to the first value and the username is retrieved from the appropriate column using the DISPLAY_NAME_PRIMARY key.  The value is then copied into the Cylon's username field.  If the Cursor's count is not a positive integer, the Cylon's username is given a default value of "0".  At the end of the call, the Cursor object is closed just before returning.
 
 ###Key Listener
 * **public boolean handleKeyEvent(KeyEvent event)**
