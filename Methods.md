@@ -20,7 +20,7 @@ Producer functions are implemented from the Saul interface located in Saul.java.
  * This function set the Cylon's architecture value to the result of System.getProperty("os.arch"), with a default value of "0" if nothing is located.  Variables that were present in the original cylonStruct that could not be retrieved in the Java/Android API's are set to 0 as a default/placeholder.  To retrieve the hertz of the CPU, a RandomAccessFile is created that reads from the file handler for "cpuinfo_max_freq".  When reading is completed, teh file is closed, and the value is converted from Kilohertz to Hertz (with a default value of 0.0f if any exceptions are thrown).  An inner-class, CpuFilter (based on FileFilter interface), is used to inspect the files found in the directory "sys/devices/system/cpu/", with the filter applied, the code counts how many resulting files are available and uses this count to set the number of cores/processorCount for the calling Cylon.  If an exception occurs, the value defaults to 1.
 
 * **public void produceMemoryInfo()**
- * The 32/64 value of the Cylon's osArchitecture field is set by calling System.getProperty("sun.arch.data.model").  If the string is found to be either "32" or "64", the Cylon's value is set accordingly, defaulting to 0 in all other cases.
+ * The 32/64 value of the Cylon's osArchitecture field is set by calling System.getProperty("sun.arch.data.model").  If the string is found to be either "32" or "64", the Cylon's value is set accordingly, defaulting to 0 in all other cases.  Using the system Context passed to the Cylon, an ActivityManager instance is created, which popualtes a new MemoryInfo object with specs on the system's memory.  The producer then saves the total memory/available memory/low memory threshold values in bytes, as well as a true/false value for if the memory is running low at that point in execution.
 
 * **public void produceDevices()**
  * A wrapper function for calling all other device related producers.  The calling Cylon's LinkedLists's for Device, Controllers, and Displays are all initialized at the start, and its detectedDeviceCount is set to the size of the detectedDevices list at the end of the function.  Due to key functionality not being present until Android API 17, produceDisplayDevices() is not called unless if the current OS is detected to be running API 17+.  
@@ -30,6 +30,8 @@ Producer functions are implemented from the Saul interface located in Saul.java.
 
 * **public void produceDisplayDevices()**
  * Note: This code should only be run when on API level 17+ (Jelly Bean MR1).  If the calling operating system passes this call, a new DisplayManager object is created via the Cylon's context field (using Context.getSystemService(Context.DISPLAY_SERVICE)).  This manager then calls getDisplays() to populate an array of android.view.Display objects (this array is referred to as displaysies).  A for loop is then run over the length of displaysies.  Within this loop, a new Context object is created for each android.view.Display object.  For each Display object, a new Device and com.mindaptiv.saul.Display is also created, and added into the calling Cylon's list of detected devices and detected displays list, with the displayIndex of the Device object set to that Display's location in the displays list to help map between the two objects representing the same monitor.
+
+* **public void 
 
 ###Key Listener
 * **public boolean handleKeyEvent(KeyEvent event)**
