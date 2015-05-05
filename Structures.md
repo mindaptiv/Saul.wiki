@@ -396,7 +396,7 @@ The Sensor class is a Java pre-translation of the native code sensorStruct (not 
 * **String stringType**
  * _a String representation of the sensor's type_
 * **Integer maxDelay**
- * _The delay between two sensor events measured in microseconds for the lowest frequency the given sensor can operate with.  Used only for continuous and on-change sensors, and invalid when less than 1.  
+ * _The delay between two sensor events measured in microseconds for the lowest frequency the given sensor can operate with.  Used only for continuous and on-change sensors, and invalid when less than 1._  
 * **Integer reportingMode**
  * _The reporting mode for the given sensor, based on the Android mapping found [here.](http://developer.android.com/reference/android/hardware/Sensor.html#getFifoMaxEventCount())_
 * **Integer isWakeUpSensor**
