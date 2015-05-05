@@ -364,3 +364,40 @@ The Controller class is a Java translation of the native code controllerStruct. 
 ##Mouse.java
 ###Mouse
 The Mouse class is a Java translation of the native code mouseStruct.  All fields and their associated values/meanings are carried over, currently unused.
+
+##Sensor.java
+###Sensor
+The Sensor class is a Java pre-translation of the native code sensorStruct (not yet implemented).  
+
+####Variables
+####Parent
+* **Device superDevice**
+ * _The Device object that maps to this Sensor, contains more general information about the Sensor as a device._
+
+#####Data
+* **Integer minDelay**
+ * _The minimum delay allowed between two events, measured in microseconds.  This value may also be 0 if the sensor only returns new data when actively observing a change in its readings._
+* **Integer type**
+ * _The specific type of sensor this object holds data for, based on the Android mapping found [here.](http://developer.android.com/reference/android/hardware/Sensor.html)_
+* **Integer version**
+ * _The release number of the given sensor_
+* **String vendor**
+ * _The name of the vendor for the given sensor_
+* **String name**
+ * _The assigned name for the given sensor_
+* **float power**
+ * _the power drawn by the sensor, measured in mA_
+* **float resolution**
+ * _the resolution the scanner uses for scans_
+* **Integer fifoMaxEventCount**
+ * _the max number of events the sensor can have batched, a value of 0 indicates batch mode is not supported, this value is not guaranteed as other sensors may share the same batch space at run time_
+* **Integer fifoReservedEventCount**
+ * _guaranteed minimum number of FIFO events for the sensor that can be batched_
+* **String stringType**
+ * _a String representation of the sensor's type_
+* **Integer maxDelay**
+ * _The delay between two sensor events measured in microseconds for the lowest frequency the given sensor can operate with.  Used only for continuous and on-change sensors, and invalid when less than 1.  
+* **Integer reportingMode**
+ * _The reporting mode for the given sensor, based on the Android mapping found [here.](http://developer.android.com/reference/android/hardware/Sensor.html#getFifoMaxEventCount())_
+* **Integer isWakeUpSensor**
+ * _denotes if the given sensor is a wake up sensor_
