@@ -113,3 +113,13 @@ The HashSet is then converted into a String Array, and a loop is run on the cont
 ###Constructor
 * **public Display(android.view.Display source, Context displayContext, Device device)**
  * This constructor builds a display object based on a Device, android Display, and the Context of said android Display.  The superDevice field is set to the corresponding device argument.  Since stereoscopic 3D is not a widespread Android API value yet, the value is currently defaulted to 0 for the isStereoscopicEnabled field.  A new Configuration object is then created using the displayContext's getResources().getConfiguration() call, and a new int is created calling the source argument's getRotation() method.  The value of rotation and configuration are then compared to determine and set the nativeRotation, currentRotation, and rotationPreference of the new Display device.  Additionally, a new DisplayMetrics object is created, and the source argument's API 17+ (Jelly Bean MR1) call getRealMetrics() is made to populate the metrics object.  The now filled metrics object is used to set the Display's DPI and scale variables.
+
+##Sensor.java
+###Constructor
+* **public Sensor(android.hardware.Sensor sensor, Device device)**
+ * This constructor builds a com.mindaptiv.saul.Sensor (henceforth referred to as Sensor) object using Android's own Sensor class (henceforth referred to as the sensor argument) and a Device object to map to.  The superDevice field is tied to the device argument to complete the mapping for the Sensor (the Device's sensorsIndex field will be used for the other half of the mapping).  The rest of the fields are filled using the sensor argument's getter functions.  For fields that are only available on certain platforms (i.e. fifoMaxEventCount), the fields are set using getters, or filled with default values if the API level does not support the newer calls.
+
+##Storage.java
+###Constructor
+* **public Storage(Device suprah, String location, long available, long total, boolean emulated)**
+ * This 
