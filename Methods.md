@@ -54,6 +54,13 @@ The HashSet is then converted into a String Array, and a loop is run on the cont
 For devices running Lollipop (or newer), the Cylon's context field is used to retrieve the system's CameraManager service.  The manager populates a String array of camera ID's, and for each value in this array, a new CameraCharacteristics is retrieved and used to create a new Device object, which is finally stored in the calling Cylon's detectedDevices LinkedList.  If a CameraAccessException occurs for this version of the method, the function returns immediately.
 
 * **public void produceBluetoothDevices()**
+ * This producer creates a new BluetoothAdapter object via the class' getDefaultAdapter() method.  If no adapter is found, the function returns immediately.  Otherwise, a new Device object is created for the Bluetooth radio, and stored in the calling Cylon's detectedDevices LinkedList.  If the radio is disabled, the function will also return immediately.  Otherwise, a Set of type BluetoothDevice is populated using the adapter's getBondedDevices() method.  If the Set has at least one item inside of it, the device name and address are logged for testing.
+
+* **public void produceUsbDevices()**
+ * Not yet implemented.
+
+* **public void produceProfileImage()**
+ * Not yet implemented.
 
 ###Key Listener
 * **public boolean handleKeyEvent(KeyEvent event)**
