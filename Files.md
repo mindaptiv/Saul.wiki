@@ -27,6 +27,12 @@ Display.java contains the class translation of the pre-existing displayStruct fo
 ##Mouse.java
 Mouse.java contains the class translation of the pre-existing mouseStruct found in Cylon.h.  This file is currently unused.
 
+#Sensor.java
+Sensor.java contains the class definition of a simple container for holding properties of an existing sensor available for use by the current device.
+
+#Storage.java
+Camera.java contains the class definition of a simple container for holding properties of an existing storage drive available for use by the current device.
+
 ##package-info.java
 Traditional package-info file that declares the name for com.mindaptiv.saul with some minor documentation explaining the purpose of the package, and the authorship.
 
