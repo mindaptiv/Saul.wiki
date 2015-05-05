@@ -401,3 +401,20 @@ The Sensor class is a Java pre-translation of the native code sensorStruct (not 
  * _The reporting mode for the given sensor, based on the Android mapping found [here.](http://developer.android.com/reference/android/hardware/Sensor.html#getFifoMaxEventCount())_
 * **Integer isWakeUpSensor**
  * _denotes if the given sensor is a wake up sensor_
+
+##Storage.java
+###Storage
+####Variables
+####Parent
+* **Device superDevice**
+ * _Device object which maps to this Storage object_
+
+####Properties
+* **String path**
+ * _file system path to the storage location_
+* **long bytesAvails**
+ * _free space on the storage device, measured in bytes_
+* **long totalBytes**
+ * _total size of the storage device, measured in bytes_
+* **boolean isEmulated**
+ * _denotes if the storage device is emulated storage_
