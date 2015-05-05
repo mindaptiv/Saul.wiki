@@ -41,9 +41,14 @@ For secondary storage, if a drive is detected, all available secondary paths are
 The HashSet is then converted into a String Array, and a loop is run on the contents of the Array.  For each String, a new StatFs (file system) object is created, and then inspected to detect if the path is the default storage drive and if the path is for emulated storage.  Additional data retrieved for the path includes the total and available storage sizes for the storage space in bytes.  Finally, a new Device object and a new Storage object are created, mapped to each other via the Device's storageIndex field, and stored in their respective LinkedLists of the Cylon.
 
 * **public void produceSystemRumble()**
-* This producer utilizes the Cylon's Context field to retrieve a new Vibrator object from the current system.  If the object's hasVibrator() method equates to true, a new Device object is created for the rumbler and stored in the Cylon's detectedDevices LinkedList.
+ * This producer utilizes the Cylon's context field to retrieve a new Vibrator object from the current system.  If the object's hasVibrator() method equates to true, a new Device object is created for the rumbler and stored in the Cylon's detectedDevices LinkedList.
 
 * **public void produceGPS()**
+ * This producer utilizes the Cylon's context field to retrieve a new LocationManager object from the current system.  An ArrayList of type String is then populated with all of the location providers available to the LocationManager object.  If the list contains a provider equal to the LocationManager's value for its GPS_PROVIDER field, a boolean is set based on if that provider is enabled, then a new Device object is created for the GPS functionality of the Device, and stored in the detectedDevices LinkedList of the calling Cylon.
+
+* **public void produceSensors()**
+ * This producer utilizes the Cylon's context field to retrieve a new SensorManager object from the current system.  The manager then populates a List of type android.hardware.Sensor objects with all of the sensors available at run-time.  The list is then iterated over, each sensor is checked if it is the default for its given type on the device, and then both the sensor and the confirmation of default/not default are used to create new Device and new com.mindaptiv.saul.Sensor objects.  The two objects are then stored in their respective LinkedLists for the calling Cylon, and are mapped to each other via the Device object's sensorsIndex field.
+
 
 
 ###Key Listener
