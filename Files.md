@@ -1,10 +1,3 @@
-#Native Code
-##Cylon.h
-![centurion](https://cloud.githubusercontent.com/assets/2531841/6560109/354b9996-c64d-11e4-9b17-1e6865cd2378.png)  
-_"By your command," - Cylon Centurion_  
-
-The Cylon header contains [structure definitions](https://github.com/mindaptiv/Saul/wiki/Structures) for several container types, and is meant to be platform agnostic and duplicated across all platforms for the [Final Five Project](https://github.com/mindaptiv/Saul/wiki/About).  For that reason, this header avoids utilizing any Windows specific class definitions or includes. This code is not currently tracked in the repo, but will be added in Milestone 2: Marrow. 
-
 #com.mindaptiv.saul
 ##Cylon.java
 ![cylon](https://cloud.githubusercontent.com/assets/2531841/7208432/fac5f8d2-e4fd-11e4-97ba-cd03d89ab549.jpg)  
@@ -35,6 +28,13 @@ Camera.java contains the class definition of a simple container for holding prop
 
 ##package-info.java
 Traditional package-info file that declares the name for com.mindaptiv.saul with some minor documentation explaining the purpose of the package, and the authorship.
+
+#Native Code
+##Cylon.h
+![centurion](https://cloud.githubusercontent.com/assets/2531841/6560109/354b9996-c64d-11e4-9b17-1e6865cd2378.png)  
+_"By your command," - Cylon Centurion_  
+
+The Cylon header contains [structure definitions](https://github.com/mindaptiv/Saul/wiki/Structures) for several container types, and is meant to be platform agnostic and duplicated across all platforms for the [Final Five Project](https://github.com/mindaptiv/Saul/wiki/About).  For that reason, this header avoids utilizing any Windows specific class definitions or includes. This code is not currently tracked in the repo, but will be added in Milestone 2: Marrow. 
 
 #Saul
 ##README.md
