@@ -31,7 +31,17 @@ Producer functions are implemented from the Saul interface located in Saul.java.
 * **public void produceDisplayDevices()**
  * Note: This code should only be run when on API level 17+ (Jelly Bean MR1).  If the calling operating system passes this call, a new DisplayManager object is created via the Cylon's context field (using Context.getSystemService(Context.DISPLAY_SERVICE)).  This manager then calls getDisplays() to populate an array of android.view.Display objects (this array is referred to as displaysies).  A for loop is then run over the length of displaysies.  Within this loop, a new Context object is created for each android.view.Display object.  For each Display object, a new Device and com.mindaptiv.saul.Display is also created, and added into the calling Cylon's list of detected devices and detected displays list, with the displayIndex of the Device object set to that Display's location in the displays list to help map between the two objects representing the same monitor.
 
-* **public void 
+* **public void producePrintingDevices()
+ * Currently unused/commented out.  A preliminary function for creating a discovery session for printers is in place but has not passed testing/fails.  Requires further development/testing.
+
+* **pubic void produceStorageDevices()
+ * This function probes the availability of paths with various system environment variables traditionally tied to storage for Android devices.  If nothing is found for Emulated AND External storage, the standard sdcard0 path is stored in a HashSet keeping track of available storage drive paths.  If nothing is found for Emulated BUT something is present for External storage, the value of the System variable "EXTERNAL_STORAGE" is stored in the HashSet.  
+If Emulated storage IS detected, the raw user ID is set depending on the platform, an empty string for devices running on Jellybean or earlier.  The raw user ID is set to either the value of the last folder found in the absolute path of the external storage directory OR an empty String if the last folder's name is found to not be a digit.  TextUtils is then used to probe the existence of directories at the user ID, if nothing is found, the System's value for "EMULATED_STORAGE_TARGET" is added to the HashSet.  Otherwise, the value of "EMULATED_STORAGE_TARGET" is concatenated with a directory separator and the user ID.  
+For secondary storage, if a drive is detected, all available secondary paths are collected and added to the HashSet.  
+The HashSet is then converted into a String Array, and a loop is run on the contents of the Array.  For each String, a new StatFs (file system) object is created, and then inspected to detect if the path is the default storage drive and if the path is for emulated storage.  Additional data retrieved for the path includes the total and available storage sizes for the storage space in bytes.  Finally, a new Device object and a new Storage object are created, mapped to each other via the Device's storageIndex field, and stored in their respective LinkedLists of the Cylon.
+
+* **
+
 
 ###Key Listener
 * **public boolean handleKeyEvent(KeyEvent event)**
