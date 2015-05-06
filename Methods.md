@@ -9,7 +9,7 @@ Standard constructors for creating new instances of the appropriate classes.
 Producer functions are implemented from the Saul interface located in Saul.java.  These functions make calls to Java and Android API's to get relevant user, OS, and hardware information.  After retrieving this information, these functions format, and store the data in the calling Cylon object.
 
 * **public void produceBluetoothDevices()**
- * This producer creates a new BluetoothAdapter object via the class' getDefaultAdapter() method.  If no adapter is found, the function returns immediately.  Otherwise, a new Device object is created for the Bluetooth radio, and stored in the calling Cylon's detectedDevices LinkedList.  If the radio is disabled, the function will also return immediately.  Otherwise, a Set of type BluetoothDevice is populated using the adapter's getBondedDevices() method.  If the Set has at least one item inside of it, the device name and address are logged for testing.
+ * This producer creates a new BluetoothAdapter object via the class' getDefaultAdapter() method.  If no adapter is found, the function returns immediately.  Otherwise, a new Device object is created for the Bluetooth radio, and stored in the calling Cylon's detectedDevices LinkedList.  If the radio is disabled, the function will also return immediately.  Otherwise, a Set of type BluetoothDevice is populated using the adapter's getBondedDevices() method.
 
 * **public void  produceCameras()**
  * This producer runs differently depending on the version of Android present on the device.  For older devices (pre-Lollipop), the original Camera class is used.  An integer value is retrieved for the amount of camera's present on the device, and then a new CameraInfo object is populated for information about each camera based on the original integer.  A new Device object is then created based on this information and stored in the calling Cylon's detectedDevices LinkedList.  
@@ -36,8 +36,8 @@ For devices running Lollipop (or newer), the Cylon's context field is used to re
 * **public void produceMemoryInfo()**
  * The 32/64 value of the Cylon's osArchitecture field is set by calling System.getProperty("sun.arch.data.model").  If the string is found to be either "32" or "64", the Cylon's value is set accordingly, defaulting to 0 in all other cases.  Using the system Context passed to the Cylon, an ActivityManager instance is created, which popualtes a new MemoryInfo object with specs on the system's memory.  The producer then saves the total memory/available memory/low memory threshold values in bytes, as well as a true/false value for if the memory is running low at that point in execution.
 
-* **public void produceProfileImage()**
- * Not yet implemented.
+* **public void produceAvatar()**
+ * This producer creates a cursor object just like the username producer, but querying a Uri with the withAppendedPath() method, skimming through various Data and CommonDataKinds constants.  The Cursor then loops through all of its positions, if a position matches the mime_type value, if the getString() method for the PHOTO constant is not null, the string is copied into the pictureType field, otherwise the pictureType field is set to a default value.
 
 * **public void producePrintingDevices()**
  * Currently unused/commented out.  A preliminary function for creating a discovery session for printers is in place but has not passed testing/fails.  Requires further development/testing.
