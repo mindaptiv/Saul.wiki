@@ -339,6 +339,8 @@ The Cylon class is a Java translation of the native code cylonStruct.  All field
  * _this field is passed to the constructor of a new Cylon by the calling application, this allows the Cylon to access various system services, etc. to retrieve information about the device and user._
 * **Application app**
  * _this field is passed to the constructor of a new Cylon by the calling application, this allows the Cylon to access various fields of the application without having to communicate back and forth at run time. _
+* **String pictureType**
+ * _while for Foster this field was used for a String representation of the picture's file type, this is used to store the URI for the profile image in Saul_
 
 ###CpuFilter
 An inner class in Cylon's produceProcessorInfo() function.  Implements the FileFilter interface to help distinguish files that contain the pattern "cpu[0-9]+" within the provided filepath of its accept() method.  Return's true if the file name in a given directory matches, and false otherwise.
