@@ -6,8 +6,8 @@
 * [Mouse](https://github.com/mindaptiv/Saul/wiki/Files#mousejava)
 * [Storage](https://github.com/mindaptiv/Saul/wiki/Files#storagejava)
 * [Sensor](https://github.com/mindaptiv/Saul/wiki/Files#sensorjava)
-* [package-info](https://github.com/mindaptiv/Saul/wiki/Files#packageinfojava)
-* [Saul](https://github.com/mindaptiv/Saul/wiki/Files#sauljava)
+* [package-info](https://github.com/mindaptiv/Saul/wiki/Files#package-infojava)
+* [Saul](https://github.com/mindaptiv/Saul/wiki/Files#sauljava)  
 ###Controller.java
 Controller.java contains the class translation of the pre-existing controllerStruct found in Cylon.h.  In this context Controller refers exclusively to gamepads.
 
