@@ -36,13 +36,25 @@ Saul.java contains the public Saul interface, with a list of producer function n
 Sensor.java contains the class definition of a simple container for holding properties of an existing sensor available for use by the current device.
 
 ###Storage.java
-Camera.java contains the class definition of a simple container for holding properties of an existing storage drive available for use by the current device.
+Storage.java contains the class definition of a simple container for holding properties of an existing storage drive available for use by the current device.
 
 #Native Code
+###Android.mk
+Android.mk defines the local files and gives instructions for the compiler to help it build the native code in the JNI directory.
+
+###Application.mk
+Application.mk sets various settings for the build process that tell the compiler which Android API level to target, which ABI to use, and which STL to use for the C++ code.
+
 ###Cylon.h
 ![centurion](https://cloud.githubusercontent.com/assets/2531841/6560109/354b9996-c64d-11e4-9b17-1e6865cd2378.png)  
 _"By your command," - Cylon Centurion_  
-The Cylon header contains [structure definitions](https://github.com/mindaptiv/Saul/wiki/Structures) for several container types, and is meant to be platform agnostic and duplicated across all platforms for the [Final Five Project](https://github.com/mindaptiv/Saul/wiki/About).  For that reason, this header avoids utilizing any Windows specific class definitions or includes. This code is not currently tracked in the repo, but will be added in Milestone 2: Marrow. 
+The Cylon header contains [structure definitions](https://github.com/mindaptiv/Saul/wiki/Structures) for several container types, and is meant to be platform agnostic and duplicated across all platforms for the [Final Five Project](https://github.com/mindaptiv/Saul/wiki/About).  For that reason, this header avoids utilizing any Android specific class definitions or includes.
+
+###Native.c
+Native.c contains example code to illustrate how to interact with the Java side of the library when using plain C files (as the process is slightly different when using C++).
+
+###Saul.cpp
+Saul.cpp contains methods to port Java specific Cylon data into a native environment, convert these values, and store them in the structures defined in Cylon.h.
 
 #Saul
 ###.gitignore
