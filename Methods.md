@@ -129,3 +129,39 @@ The HashSet is then converted into a String Array, and a loop is run on the cont
 ###Constructor
 * **public Storage(Device suprah, String location, long available, long total, boolean emulated)**
  * This constructor builds a new Storage object using Device, String, boolean, and two long values.  All five of these arguments have their values copied into the fields of the Storage object before returning.
+
+##Native.c
+###Test Examples
+* **void Java_com_mindaptiv_saul_Cylon_helloLog (JNIEnv* env, jobject this, jstring logThis)**
+ * This method acts as an example for passing data from native code to Java.  This method will log to logcat when called on the Java side of the project.
+
+##Saul.cpp
+###Test Examples
+* **JNIEXPORT jstring JNICALL Java-com_mindaptiv_saul_Cylon_stringFromJNI (JNIEnv* env, jobject obj)**
+ * This method is an example of returning a new UTF string created in native code to the Java side of the project.
+
+* **JNIEXPORT jstring JNICALL Java_com_mindaptiv_saul_Cylon_stringTest(JNIEnv *env, jobject obj, jobject saul)**
+ * This method is an example of retrieving data from a jobject (Java Object) and converting it to C++, then back to Java and returning the value to demonstrate two way conversion.
+
+###Converters
+* **void GetJStringContent(JNIEnv* AEnv, jstring AStr, std::string &ARes)**
+ * This method takes in a given jstring (Java String representation in native code) and C++ std::string and converts the jstring's contents to UTF Chars and stores them in the std::string.
+
+* **deviceStruct buildDevice(JNIEnv *env, jobject device)**
+ * This method takes a given jobject (meant to be a Device class object, otherwise the method will fail), then copy, convert, and store all of the Device data into a native deviceStruct.
+
+* **displayStruct buildDisplay(JNIEnv* env, jobject display)**
+ * This method takes a given jobject (meant to be a Display class object, otherwise the method will fail), then copy, convert, and store all of the Display data into a native displayStruct.
+
+* **controllerStruct buildController(JNIEnv* env, jobject controller)**
+ * This method takes a given jobject (meant to be a Controller class object, otherwise the method will fail), then copy, convert, and store all of the Controller data into a native controllerStruct.
+
+* **storageStruct buildStorage(JNIEnv* env, jobject storage)**
+ * This method takes a given jobject (meant to be a Storage class object, otherwise the method will fail), then copy, convert, and store all of the Storage data into a native storageStruct.
+
+* **sensorStruct buildSensor(JNIEnv* env, jobject sensor)**
+ * This method takes a given jobject (meant to be a Sensor class object, otherwise the method will fail), then copy, convert, and store all of the Sensor data into a native sensorStruct.
+
+* **JNIEXPORT jstring JNICALL Java_com_mindaptiv_saul_Cylon_buildCylon(JNIEnv* env, jobject obj, jobject saul)**
+ * This method takes a given jobject (meant to be a Cylon class object, otherwise the method will fail), then copy, convert, and store all of the Cylon data into a native cylonStruct.  The method will finally return back to the Java side of the project with a String value based on the username field of the Cylon data that was passed over to signify that the conversion was successful.
+
