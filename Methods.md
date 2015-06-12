@@ -58,7 +58,7 @@ The HashSet is then converted into a String Array, and a loop is run on the cont
  * This producer utilizes the Cylon's context field to retrieve a new Vibrator object from the current system.  If the object's hasVibrator() method equates to true, a new Device object is created for the rumbler and stored in the Cylon's detectedDevices LinkedList.
 
 * **public void produceUsbDevices()**
- * Not yet implemented.
+ * This producer utilizes the Cylon's context field to retrieve a UsbManager object.  The UsbManager then populates a HashMap of type String, UsbDevice containing all of the available USB devices.  The producer then traverses through the HashMap and tries to retrieve the size of any volumes attached via USB, and converts the appropriate data to Storage and Device objects.  If the UsbDevice has no size, then the function skips to the next entry in the Map.  
 
 * **pubic void produceUsername(Cylon saul)**
  * This producer uses the Cylon's Application member variable to retrieve a ContentResolver object, and then queries the ContactsContract.Profile object of the device for its CONTENT_URI field, storing this data in a Cursor object.  If the Cursor's count value is positive, the Cursor is moved to the first value and the username is retrieved from the appropriate column using the DISPLAY_NAME_PRIMARY key.  The value is then copied into the Cylon's username field.  If the Cursor's count is not a positive integer, the Cylon's username is given a default value of "0".  At the end of the call, the Cursor object is closed just before returning.
