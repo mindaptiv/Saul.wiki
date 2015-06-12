@@ -71,6 +71,9 @@ The HashSet is then converted into a String Array, and a loop is run on the cont
 * **public void testLog()**
  * This function is used primarily for debugging the project via LogCat in eclipse, etc.  Using the android.util.Log class, the function logs the values for all the fields of the Cylon, including all of its various detected device objects.  
 
+* **public void produceSystemRumble()**
+ * This testing function causes the device to vibrate according to the number of storage drives it has access to (currently between 1 and 3) as a quick way to get feedback on if your new storage drive is being recognized by Saul.
+
 ###File Filter
 * **public boolean accept(File pathname)**
  * This function belongs to the inner-class of produceProcessorInfo(), CpuFilter (which implements the FileFilter interface).  This method checks if the path to the file matches the pattern "cpu[0-9]+", and returns true if yes, and false otherwise.
