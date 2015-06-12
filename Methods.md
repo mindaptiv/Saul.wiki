@@ -63,9 +63,12 @@ The HashSet is then converted into a String Array, and a loop is run on the cont
 * **pubic void produceUsername(Cylon saul)**
  * This producer uses the Cylon's Application member variable to retrieve a ContentResolver object, and then queries the ContactsContract.Profile object of the device for its CONTENT_URI field, storing this data in a Cursor object.  If the Cursor's count value is positive, the Cursor is moved to the first value and the username is retrieved from the appropriate column using the DISPLAY_NAME_PRIMARY key.  The value is then copied into the Cylon's username field.  If the Cursor's count is not a positive integer, the Cylon's username is given a default value of "0".  At the end of the call, the Cursor object is closed just before returning.
 
-###Key Listener
+###Handlers
 * **public boolean handleKeyEvent(KeyEvent event)**
  * This function should be called by the dispatchKeyEvent() method of the main activity class of any app that uses the Saul package.  The function is used for detecting the current state of a given gamepad.  The event's device ID is compared to the device ID of all controllers found in the Cylon's list of available gamepads.  If a button is being pressed (ACTION_DOWN/ACTION_MULTIPLE), the corresponding bit to that button is set to 1, and the bit is reset to 0 if the button is being released (ACTION_UP) after previously being detected to be pressed.  After executing all of the if logic, the function returns true to the calling Activity class.  If no matching controller was found, the function returns false.
+
+* **public boolean handleMotionEvent(KeyEvent event)**
+ * This function should be called by the onGenericMotionEvent() method of the main activity class of any app that uses the Saul package.  The function is used for detecting the current state of a gamepad's joysticks and triggers.  If one of these input mechanisms is moved, the value for the controller's appropriate thumbstick or trigger field will be set.  If no matching controller was found, the function returns false.
 
 ###Logging
 * **public void testLog()**
