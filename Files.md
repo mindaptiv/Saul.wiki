@@ -54,7 +54,7 @@ The Cylon header contains [structure definitions](https://github.com/mindaptiv/S
 Native.c contains example code to illustrate how to interact with the Java side of the library when using plain C files (as the process is slightly different when using C++).
 
 ###Saul.cpp  
-![tigh2](https://cloud.githubusercontent.com/assets/2531841/8135688/59b3df5c-10f6-11e5-9631-22f72b06ed1f.gif)
+![tigh2](https://cloud.githubusercontent.com/assets/2531841/8135688/59b3df5c-10f6-11e5-9631-22f72b06ed1f.gif)    
 Saul.cpp contains methods to port Java specific Cylon data into a native environment, convert these values, and store them in the structures defined in Cylon.h.
 
 #Saul
