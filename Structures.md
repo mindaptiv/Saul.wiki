@@ -309,8 +309,14 @@ controllerStruct acts as a container for holding specific information for a dete
 * **int16 thumbRightY**
  * _Right thumbstick y-axis value between 32768 and 32767, a value of 0 is centered, negative values signify down, positive values signify up_
 
+###struct storageStruct
+storageStruct stores data specific to certain devices that are used for storage capabilities.  It is a native translation of the Storage Java class found in the Saul package.
+
+###struct sensorStruct
+sensorStruct stores data specific to certain devices that are used as on-board or peripheral sensors for the given operating environment.  It is a native translation of the Sensor Java class found in the Saul package (not the default Android Sensor class).
+
 ###struct mouseStruct
-mouseStruct stores a pooled set of data on the capabilities of all attached/detected mice.
+mouseStruct stores a pooled set of data on the capabilities of all attached/detected mice, it is unused for the Saul portion of the Final Five project.
 
 ####Variables
 ####Parent
@@ -369,7 +375,7 @@ The Mouse class is a Java translation of the native code mouseStruct.  All field
 
 ##Sensor.java
 ###Sensor
-The Sensor class is a Java pre-translation of the native code sensorStruct (not yet implemented).  
+The Sensor class is a Java pre-translation of the native code sensorStruct.  
 
 ####Variables
 ####Parent
@@ -406,6 +412,8 @@ The Sensor class is a Java pre-translation of the native code sensorStruct (not 
 
 ##Storage.java
 ###Storage
+The Storage class is a Java pre-translation of the native storageStruct.
+
 ####Variables
 ####Parent
 * **Device superDevice**
