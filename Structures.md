@@ -83,13 +83,8 @@ cylonStruct acts as a container for holding user profile information, system set
  * _standard abbreviation for time zone (EST, MST, etc.)_
 
 ####Processor
-* **uint16_t architecture**
- * _architecture of the processor, supported values are:_
-   * _0 = error/unknown/invalid_
-    * _1 = x64_
-    * _2 = ARM_
-    * _3 = Itanium_ 
-    * _4 = x86_
+* **std:;string architecture**
+ * _architecture of the processor (i.e. Itanium, etc.)_
 * **uint16_t processorLevel**
  * _placeholder for architecture-dependent processor level information provided by Windows, currently unused_
 * **uint32_t pageSize**
@@ -112,7 +107,7 @@ cylonStruct acts as a container for holding user profile information, system set
  * _the amount of RAM in bytes that signifies the device is running low on memory_
 * **uint64_t bytesAvails**
  * _the amount of RAM free in bytes_
-* **Integer lowMemory**
+* **int lowMemory**
  * _a value of 1 denotes that the device is running low on memory, otherwise the value is set to 0_
 * **uint32_t osArchitecture**
  * _operating system bit-level architecture, current supported values are:_
@@ -124,6 +119,8 @@ cylonStruct acts as a container for holding user profile information, system set
  * _address value of pointer to a container for the presently logged-in user's account picture_
 * **std::string pictureType**
  * _gives the file extension of the picture variable, used for debugging purposes_
+* **std::string picturePath**
+ * _the file system path where the picture is stored_
 
 ####Device Information
 * **uint32_t installedDeviceCount**
@@ -170,7 +167,7 @@ deviceStruct acts as a container for holding specific information for a detected
     * _1 = generic type_
     * _2 = audio capture_
     * _3 = audio render_
-    * _4 = portable storage_
+    * _4 = storage_
     * _5 = video capture_
     * _6 = image scanner_
     * _7 = location aware_
@@ -183,7 +180,7 @@ deviceStruct acts as a container for holding specific information for a detected
     * _14 = trackball_
     * _15 = stylus_
     * _16 = position_
-    * _17 = storage_
+    * _17 = **currently unused**_
     * _18 = rumble_
     * _19 = sensor_
     * _20 = bluetooth radio_
@@ -196,10 +193,12 @@ deviceStruct acts as a container for holding specific information for a detected
  * _denotes the index of this struct's corresponding sensorStruct IFF its type is equal to 19, otherwise the value is defaulted to zero_
 * **uint32_t storageIndex**
  * _denotes the index of this struct's corresponding storageStruct IFF its type is equal to 17, otherwise the value is defaulted to zero_
+* **uint32_t vendorID**
+ * _denotes the vendor ID of the device, when available_
 
 ####Location
 * **uint32_t orientation**
- * _for cameras, denotes the orientation of the device IFF its type is equal to 5, otherwise defaults to 0.  While not yet implemented, this will also extend to devices of type 8 (display) later on._
+ * _for cameras, denotes the orientation of the device IFF its type is equal to 5 (camera), otherwise defaults to 0.  While not yet implemented, this will also extend to devices of type 8 (display)_
 * **uint32_t panelLocation**
  * _for built in devices, such as laptop webcams, this value denotes the location of the device on the computer, supported values are:_
    * _0 = error/invalid/unknown_
@@ -258,16 +257,8 @@ displayStruct holds additional information for a display device not normally fou
      * _8 = flipped portrait_
 
 ####Resolution
-* **uint32_t resolutionScale**
- * _the current scale of the resolution in reference to the size of the primary monitor, supported values are:_
-    * _0 = invalid/unknown/error_
-     * _100 = 100%_
-     * _120 = 120%_
-     * _140 = 140%_
-     * _150 = 150%_
-     * _160 = 160%_
-     * _180 = 180%_
-     * _225 = presently unused but still a possible return value from Microsoft's API_
+* **float resolutionScale**
+ * _the current scale of the resolution in reference to the size of the primary monitor, as decimal multiplier (100% = 1.0, etc.)_
 * **float logicalDPI**
  * _the logical dots per inch of the primary monitor_
 * **float rawDPIX**
@@ -289,24 +280,24 @@ controllerStruct acts as a container for holding specific information for a dete
 
 ####Player
 * **uint32_t userIndex**
- * _The player number of the controller_
+ * _The player number of the controller, starting from 0 (typically 0-3 for a 4 player game, so player 1 in a given game would be userIndex 0)_
 
 ####Buttons
 * **uint32_t packetNumber**
  * _Used to track if changes to the controller have occurred between requests_
 * **uint16_t buttons**
  * _Bit mask based on [Windows documentation](https://msdn.microsoft.com/en-us/library/windows/desktop/microsoft.directx_sdk.reference.xinput_gamepad(v=vs.85).aspx) that defines which buttons are currently being pressed_
-* **int8 leftTrigger**
+* **float leftTrigger**
  * _Value between 0 & 255 representing how far the left trigger is depressed_
-* **int8 rightTrigger**
+* **float rightTrigger**
  * _Value between 0 & 255 representing how far the right trigger is depressed_
-* **int16 thumbLeftX**
+* **float thumbLeftX**
  * _Left thumbstick x-axis value between -32768 and 32767, a value of 0 is centered, negative values signify left, positive values signify right_
-* **int16 thumbRightX**
+* **float thumbRightX**
  * _Right thumbstick x-axis value between -32768 and 32767, a value of 0 is centered, negative values signify left, positive values signify right_
-* **int16 thumbLeftY**
+* **float thumbLeftY**
  * _Left thumbstick y-axis value between 32768 and 32767, a value of 0 is centered, negative values signify down, positive values signify up_
-* **int16 thumbRightY**
+* **float thumbRightY**
  * _Right thumbstick y-axis value between 32768 and 32767, a value of 0 is centered, negative values signify down, positive values signify up_
 
 ###struct storageStruct
@@ -337,16 +328,14 @@ mouseStruct stores a pooled set of data on the capabilities of all attached/dete
 ##Cylon.java
 ###Cylon
 The Cylon class is a Java translation of the native code cylonStruct.  All fields and their associated values/meanings are carried over  with the following exceptions:
-* **Integer testMask**
+* **int testMask**
  * _this field is used for testing purposes only in the Java side of Saul_
-* **Integer keycode**
+* **int keycode**
  * _this field is used for handling key events for setting the state of a Controller before exporting it to native code_
 * **Context context**
  * _this field is passed to the constructor of a new Cylon by the calling application, this allows the Cylon to access various system services, etc. to retrieve information about the device and user._
 * **Application app**
  * _this field is passed to the constructor of a new Cylon by the calling application, this allows the Cylon to access various fields of the application without having to communicate back and forth at run time. _
-* **String pictureType**
- * _while for Foster this field was used for a String representation of the picture's file type, this is used to store the URI for the profile image in Saul_
 
 ###CpuFilter
 An inner class in Cylon's produceProcessorInfo() function.  Implements the FileFilter interface to help distinguish files that contain the pattern "cpu[0-9]+" within the provided filepath of its accept() method.  Return's true if the file name in a given directory matches, and false otherwise.
@@ -364,9 +353,7 @@ The Display class is a Java translation of the native code displayStruct.  All f
 ##Controller.java
 ###Controller
 The Controller class is a Java translation of the native code controllerStruct.  All fields and their associated values/meanings are carried over with the following exceptions:
-* **Trigger and Thumbstick values**
- * _These fields are now Float decimal types instead of ints and follow ranges of -1.0 to 1.0_
-* **Integer keycode**
+* **int keycode**
  * _This field is used for key listening to help set the state of a given controller before passing it to native code._
 
 ##Mouse.java
@@ -383,11 +370,11 @@ The Sensor class is a Java pre-translation of the native code sensorStruct.
  * _The Device object that maps to this Sensor, contains more general information about the Sensor as a device._
 
 ####Data
-* **Integer minDelay**
+* **int minDelay**
  * _The minimum delay allowed between two events, measured in microseconds.  This value may also be 0 if the sensor only returns new data when actively observing a change in its readings._
-* **Integer type**
+* **int type**
  * _The specific type of sensor this object holds data for, based on the Android mapping found [here.](http://developer.android.com/reference/android/hardware/Sensor.html)_
-* **Integer version**
+* **int version**
  * _The release number of the given sensor_
 * **String vendor**
  * _The name of the vendor for the given sensor_
@@ -397,17 +384,17 @@ The Sensor class is a Java pre-translation of the native code sensorStruct.
  * _the power drawn by the sensor, measured in mA_
 * **float resolution**
  * _the resolution the scanner uses for scans_
-* **Integer fifoMaxEventCount**
+* **int fifoMaxEventCount**
  * _the max number of events the sensor can have batched, a value of 0 indicates batch mode is not supported, this value is not guaranteed as other sensors may share the same batch space at run time_
-* **Integer fifoReservedEventCount**
+* **int fifoReservedEventCount**
  * _guaranteed minimum number of FIFO events for the sensor that can be batched_
 * **String stringType**
  * _a String representation of the sensor's type_
-* **Integer maxDelay**
+* **int maxDelay**
  * _The delay between two sensor events measured in microseconds for the lowest frequency the given sensor can operate with.  Used only for continuous and on-change sensors, and invalid when less than 1._  
-* **Integer reportingMode**
+* **int reportingMode**
  * _The reporting mode for the given sensor, based on the Android mapping found [here.](http://developer.android.com/reference/android/hardware/Sensor.html#getFifoMaxEventCount())_
-* **Integer isWakeUpSensor**
+* **int isWakeUpSensor**
  * _denotes if the given sensor is a wake up sensor_
 
 ##Storage.java
