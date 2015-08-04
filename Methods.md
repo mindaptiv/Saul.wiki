@@ -130,6 +130,7 @@ The HashSet is then converted into a String Array, and a loop is run on the cont
 * **public Storage(Device suprah, String location, long available, long total, boolean emulated)**
  * This constructor builds a new Storage object using Device, String, boolean, and two long values.  All five of these arguments have their values copied into the fields of the Storage object before returning.
 
+#Native Code
 ##Native.c
 ###Test Examples
 * **void Java_com_mindaptiv_saul_Cylon_helloLog (JNIEnv* env, jobject this, jstring logThis)**
