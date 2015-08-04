@@ -346,9 +346,7 @@ The Device class is a Java translation of the native code deviceStruct.  All fie
 
 ##Display.java
 ###Display
-The Display class is a Java translation of the native code displayStruct.  All fields and their associated values/meanings are carried over with the following exceptions: 
-* **float resolutionScale**
- * _This field is a float decimal instead of a percentage int in the Java space, and is no longer mapped to specific values like in WinRT for Foster._  
+The Display class is a Java translation of the native code displayStruct.  All fields and their associated values/meanings are carried over.
 
 ##Controller.java
 ###Controller
