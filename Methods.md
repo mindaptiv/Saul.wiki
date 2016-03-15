@@ -85,6 +85,10 @@ The HashSet is then converted into a String Array, and a loop is run on the cont
 * **public void produceSystemRumble()**
  * This testing function causes the device to vibrate according to the number of storage drives it has access to (currently between 1 and 3) as a quick way to get feedback on if your new storage drive is being recognized by Saul.
 
+###Updating
+* **public void updateSaul()**
+ * This function updates the memory and time fields of the Cylon calling it, and checks to see if all of the permissions requests have been answered.  If all requests have been answered and the Cylon has not already logged its contents, it produces a log using testLog() and raises the logged flag to true before returning.
+
 ###File Filter
 * **public boolean accept(File pathname)**
  * This function belongs to the inner-class of produceProcessorInfo(), CpuFilter (which implements the FileFilter interface).  This method checks if the path to the file matches the pattern "cpu[0-9]+", and returns true if yes, and false otherwise.
