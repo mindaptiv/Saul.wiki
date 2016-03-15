@@ -14,7 +14,7 @@ Permission methods are associated with handling input from users regarding grant
  * This method checks the requestCode against the possible values defined as constants in Cylon.java that are associated with a request.  If a match is found, the flag for that specific request is set to true and if the permission is granted, the associated producer methods are run.  
 
 ###Producers 
-Producer functions are implemented from the Saul interface located in Saul.java.  These functions make calls to Java and Android API's to get relevant user, OS, and hardware information.  After retrieving this information, these functions format, and store the data in the calling Cylon object.
+These functions make calls to Java and Android API's to get relevant user, OS, and hardware information.  After retrieving this information, these functions format, and store the data in the calling Cylon object.
 
 * **public void produceBluetoothDevices()**
  * This producer creates a new BluetoothAdapter object via the class' getDefaultAdapter() method.  If no adapter is found, the function returns immediately.  Otherwise, a new Device object is created for the Bluetooth radio, and stored in the calling Cylon's detectedDevices LinkedList.  If the radio is disabled, the function will also return immediately.  Otherwise, a Set of type BluetoothDevice is populated using the adapter's getBondedDevices() method.
@@ -45,7 +45,7 @@ For devices running Lollipop (or newer), the Cylon's context field is used to re
  * The word size (osArchitecture) value of the Cylon is set to 0 by default and is later set in Saul.cpp.  Using the system Context passed to the Cylon, an ActivityManager instance is created, which populates a new MemoryInfo object with specs on the system's memory.  The producer then saves the total memory/available memory/low memory threshold values in bytes, as well as a true/false value for if the memory is running low at that point in execution.
 
 * **public void produceAvatar()**
- * This producer creates a cursor object just like the username producer, but querying a Uri with the withAppendedPath() method, skimming through various Data and CommonDataKinds constants.  The Cursor then loops through all of its positions, if a position matches the mime_type value, if the getString() method for the PHOTO constant is not null, the string is copied into the picturePath field, otherwise the picturePath field is set to a default value.  
+ * This producer creates a cursor object just like the username producer, but querying a Uri with the withAppendedPath() method, skimming through various Data and CommonDataKinds constants.  The Cursor then loops through all of its positions, if a position matches the mime_type value, if the getString() method for the PHOTO constant is not null, the string is copied into the picturePath field, otherwise the picturePath field is set to a default value.  Finally, the cursor is closed before the method returns.
 
 * **public void producePrintingDevices()**
  * Currently unused/commented out.  A preliminary function for creating a discovery session for printers is in place but has not passed testing/fails.  Requires further development/testing.
