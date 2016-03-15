@@ -7,10 +7,10 @@ Standard constructors for creating new instances of the appropriate classes.
 
 ###Permissions
 Permission methods are associated with handling input from users regarding granting the app permission or denying permission to access specific runtime permissions.
-* **void makeReqeuest(final String manifestPermission, final int cylonRequestCode)
+* **void makeReqeuest(final String manifestPermission, final int cylonRequestCode)**
  * This method checks if a given permission is denied.  In cases where it is denied, it displays a popup window giving the user the option to accept or decline.  If the permission is already granted, the producer methods that need the specified permission are executed and the flag for the permission request being answered is set to true. 
 
-* **public boolean onRequestPermissionResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults)
+* **public boolean onRequestPermissionResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults)**
  * This method checks the requestCode against the possible values defined as constants in Cylon.java that are associated with a request.  If a match is found, the flag for that specific request is set to true and if the permission is granted, the associated producer methods are run.  
 
 ###Producers 
