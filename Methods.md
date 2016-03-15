@@ -68,8 +68,11 @@ The HashSet is then converted into a String Array, and a loop is run on the cont
 * **public void produceUsbDevices()**
  * This producer utilizes the Cylon's context field to retrieve a UsbManager object.  The UsbManager then populates a HashMap of type String, UsbDevice containing all of the available USB devices.  The producer then traverses through the HashMap and tries to retrieve the size of any volumes attached via USB, and converts the appropriate data to Storage and Device objects.  If the UsbDevice has no size, then the function skips to the next entry in the Map.  
 
-* **pubic void produceUsername(Cylon saul)**
+* **private void produceUsername()**
  * This producer uses the Cylon's Application member variable to retrieve a ContentResolver object, and then queries the ContactsContract.Profile object of the device for its CONTENT_URI field, storing this data in a Cursor object.  If the Cursor's count value is positive, the Cursor is moved to the first value and the username is retrieved from the appropriate column using the DISPLAY_NAME_PRIMARY key.  The value is then copied into the Cylon's username field.  If the Cursor's count is not a positive integer, the Cylon's username is given a default value of "0".  At the end of the call, the Cursor object is closed just before returning.
+
+* **private void produceMidiInfo()**
+ * This producer first checks to make sure the device is running at least Android M.  If the logic checks out, a check is run to determine if the device supports Midi, and when true a MidiManager is created.  All available Midi devices are then pulled into an array and listeners are set for when a Midi device attaches/detaches from the host device.  A for loop is then run over the size of the array, with no actions taken (pending testing results).
 
 ###Handlers
 * **public boolean handleKeyEvent(KeyEvent event)**
@@ -123,7 +126,10 @@ The HashSet is then converted into a String Array, and a loop is run on the cont
  * This constructor builds a new Device using the BluetoothAdapter class.  Since the way we retrieve the adapter is via the getDefaultAdapter() method in Cylon.java, the isDefault field is set to 1.  The value of isEnabled is set based on the value of the adapter's isEnabled() method.  The name field is copied from the adapter's getName() method, while the id field is copied from the adapter's getAddress() method.  The deviceType is hard coded to 20, the Final Five mapping for Bluetooth Radio.  All other fields are set to default values.
 
 * **public Device(FingerprintManager manager)**
- * This constructor builds a new Device using the FingerprintManager class.  ALl fields are set to default values, with deviceType being set to SENSOR_TYPE, name being set to "Fingerprint Manager", and the id_int being set to the hashcode of the manager argument.
+ * This constructor builds a new Device using the FingerprintManager class.  All fields are set to default values, with deviceType being set to SENSOR_TYPE, name being set to "Fingerprint Manager", and the id_int being set to the hashcode of the manager argument.
+
+* **public Device(MidiDeviceInfo info)**
+ * This constructor builds a new Device using the MidiDeviceInfo class.  All fields are set to default values with some exceptions.  The deviceType is set to 30, for MIDI_TYPE, after a version check to verify that the code is being run in Android M or later, the id is set based on the ID of the info argument.  If run on an earlier version of Android id, vendorID and name default to regular values.  Other functionality for this constructor is pending test results with actual devices.
 
 ##Controller.java
 ###Constructor
@@ -143,7 +149,12 @@ The HashSet is then converted into a String Array, and a loop is run on the cont
 ##Storage.java
 ###Constructor
 * **public Storage(Device suprah, String location, long available, long total, boolean emulated)**
- * This constructor builds a new Storage object using Device, String, boolean, and two long values.  All five of these arguments have their values copied into the fields of the Storage object before returning.
+ * This constructor builds a new Storage object using Device, String, boolean, and two long values.  All five of these arguments have their values copied into the fields of the Storage object before returning. 
+
+##Midi.java
+###Constructor
+* **public Midi(MidiDeviceInfo info, Device superaDevice)**
+ * This constructor builds a new Midi object using the Device and MidiDeviceInfo values.  The infoType, inCount, outCount, and ports fields are pulled directly from the info argument, while the String fields are grabbed using a Bundle object and the getProperties() method on the info argument.  
 
 #Native Code
 ##Native.c
