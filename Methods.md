@@ -122,6 +122,9 @@ The HashSet is then converted into a String Array, and a loop is run on the cont
 * **public Device(BluetoothAdapter adapter)**
  * This constructor builds a new Device using the BluetoothAdapter class.  Since the way we retrieve the adapter is via the getDefaultAdapter() method in Cylon.java, the isDefault field is set to 1.  The value of isEnabled is set based on the value of the adapter's isEnabled() method.  The name field is copied from the adapter's getName() method, while the id field is copied from the adapter's getAddress() method.  The deviceType is hard coded to 20, the Final Five mapping for Bluetooth Radio.  All other fields are set to default values.
 
+* **public Device(FingerprintManager manager)**
+ * This constructor builds a new Device using the FingerprintManager class.  ALl fields are set to default values, with deviceType being set to SENSOR_TYPE, name being set to "Fingerprint Manager", and the id_int being set to the hashcode of the manager argument.
+
 ##Controller.java
 ###Constructor
 * **public Controller(Device superDevice, InptuDevice idevice)**
