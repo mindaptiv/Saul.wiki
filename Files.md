@@ -4,6 +4,7 @@
 * [Device](https://github.com/mindaptiv/Saul/wiki/Files#devicejava)
 * [Display](https://github.com/mindaptiv/Saul/wiki/Files#displayjava)
 * [Mouse](https://github.com/mindaptiv/Saul/wiki/Files#mousejava)
+* [Midi](https://github.com/mindaptiv/Saul/wiki/Files#midijava)
 * [Storage](https://github.com/mindaptiv/Saul/wiki/Files#storagejava)
 * [Sensor](https://github.com/mindaptiv/Saul/wiki/Files#sensorjava)
 * [package-info](https://github.com/mindaptiv/Saul/wiki/Files#package-infojava)
