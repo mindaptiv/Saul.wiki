@@ -510,3 +510,49 @@ The Storage class is a Java pre-translation of the native storageStruct.
  * _total size of the storage device, measured in bytes_
 * **boolean isEmulated**
  * _denotes if the storage device is emulated storage_
+
+##Midi.java
+###Midi
+The Midi class is a Java pre-translation of the native midiStruct.
+
+####Variables
+####Parent
+* **Device superDevice**
+ * _Device object which maps to this Midi object_
+
+####ID
+* **int type**
+ * _the type (virtual, usb, bluetooth) of MIDI device_
+* **int id**
+ * _id value for the given MIDI device_
+
+####Ports
+* **int outCount**
+ * _the number of output ports on the device_
+* **int inCount**
+ * _the number of input ports on the device_
+* **LinkedList<MidiPort> ports**
+ * _a linked list of all of the ports associated with this device_
+
+####Strings
+* **String vendorName**
+ * _the vendor name of the device_
+* **String productName**
+ * _the product name of the device_
+* **String deviceName**
+ * _the name of the device_
+* **String serialNumber**
+ * _the serial number of the device_
+* **String versionNumber**
+ * _the version number of the device_
+
+###MidiPort
+Represents a port for a given MIDI device.
+
+####Variables
+* **String name**
+ * _the name of the port_
+* **int number**
+ * _the port number_
+* **int type**
+ * _the type of port (in/out)_
