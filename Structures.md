@@ -384,7 +384,37 @@ The Cylon class is a Java translation of the native code cylonStruct.  All field
 * **Context context**
  * _this field is passed to the constructor of a new Cylon by the calling application, this allows the Cylon to access various system services, etc. to retrieve information about the device and user._
 * **Application app**
- * _this field is passed to the constructor of a new Cylon by the calling application, this allows the Cylon to access various fields of the application without having to communicate back and forth at run time. _
+ * _this field is passed to the constructor of a new Cylon by the calling application, this allows the Cylon to access various fields of the application without having to communicate back and forth at run time._
+* **Activity activity**
+ * _this field is passed to the constructor of a new Cylon by the calling application, this allows the Cylon to access various fields of the activity without having to communicate back and forth at run time._
+* **public final static String cameraRationale**
+ * _this string presents the user with a permissions rationale to explain why the app needs access to the camera permission_
+* **public final static String contactsRationale**
+ * _this string presents the user with a permissions rationale to explain why the app needs access to the contacts permission_
+* **public final static int REQUEST_CAMERA**
+ * _the request code for requesting the camera permission_
+* **public final static int REQUEST_CONTACTS**
+ * _the request code for requesting the contacts permission_
+* **public final static int REQUEST_BLUETOOTH**
+ * _the request code for requesting the bluetooth permission_
+* **public final static int REQUEST_LOCATION**
+ * _the request code for requesting the location permission_
+* **public final static int REQUEST_STORAGE**
+ * _the request code for requesting the storage permission_
+* **public boolean nonAnswersDone**
+ * _flag for keeping track of if producers that do not require a specific permission to execute are completed_
+* **public boolean cameraAnswered**
+ * _flag for keeping track of if the user has either declined or granted camera permission_
+* **public boolean contactsAnswered**
+ * _flag for keeping track of if the user has either declined or granted contacts permission_
+* **public boolean bluetoothAnswered**
+ * _flag for keeping track of if the user has either declined or granted bluetooth permission_
+* **public boolean storageAnswered**
+ * _flag for keeping track of if the user has either declined or granted storage permission_
+* **public boolean locationAnswered**
+ * _flag for keeping track of if the user has either declined or granted location permission_
+* **public boolean logged**
+ * _flag for keeping track of if the Cylon's contents have been logged yet or not_
 
 ###CpuFilter
 An inner class in Cylon's produceProcessorInfo() function.  Implements the FileFilter interface to help distinguish files that contain the pattern "cpu[0-9]+" within the provided filepath of its accept() method.  Return's true if the file name in a given directory matches, and false otherwise.
