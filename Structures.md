@@ -266,6 +266,24 @@ displayStruct holds additional information for a display device not normally fou
  * _the raw dots per inch across the width of the primary monitor_
 * **float rawDPIY**
  * _the raw dots per inch across the height of the primary monitor_
+* **uint32_t horizontalResolution**
+ * _the horizontal resolution of the display_
+* **uint32_t verticalResolution**
+ * _the vertical resolution of the display_
+* **uint32_t upperLeftY**
+ * _the upper left Y pixel value for the combined screen canvas of all displays_
+* **uint32_t upperLeftX**
+ * _the upper left X pixel value for the combined screen canvas of all displays_
+
+####Other
+* **float refreshRate**
+ * _the rate at which the screen refreshes_
+* **void* driverData**
+ * _a pointer to driver specific data on the display_
+* **unsigned char* colorData**
+ * _a data stream for the color profile of the screen_
+* **unsigned int colorLength**
+ * _the size of the colorData buffer_
 
 ####3D
 * **uint32_t isStereoscopicEnabled**
