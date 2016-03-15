@@ -3,7 +3,15 @@
 ###Constructor
 Standard constructors for creating new instances of the appropriate classes.
 * **public Cylon(Context context)**
- * This constructor initializes a new Cylon object, grabbing the context (assumed to be supplied by the main Activity class of the current Android app) in the argument field, and then calling all of the Producer functions to populate the rest of its data members to the best of its ability.
+ * This constructor initializes a new Cylon object, grabbing the context (assumed to be supplied by the main Activity class of the current Android app) in the argument field, and then calling all of the Producer functions to populate the rest of its data members to the best of its ability.  The constructor also makes requests for specific permissions (contacts, camera, storage, etc.) in place of calling certain producer methods.  The data associated with these permission-locked methods stays unfilled until the asynchronous permission requests return based on user interaction.  A boolean flag system is used for keeping track of the status of the various producer methods/permission requests to determine what has/hasn't been replied to yet by the user.
+
+###Permissions
+Permission methods are associated with handling input from users regarding granting the app permission or denying permission to access specific runtime permissions.
+* **void makeReqeuest(final String manifestPermission, final int cylonRequestCode)
+ * This method checks if a given permission is denied.  In cases where it is denied, it displays a popup window giving the user the option to accept or decline.  If the permission is already granted, the producer methods that need the specified permission are executed and the flag for the permission request being answered is set to true. 
+
+* **public boolean onRequestPermissionResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults)
+ * This method checks the requestCode against the possible values defined as constants in Cylon.java that are associated with a request.  If a match is found, the flag for that specific request is set to true and if the permission is granted, the associated producer methods are run.  
 
 ###Producers 
 Producer functions are implemented from the Saul interface located in Saul.java.  These functions make calls to Java and Android API's to get relevant user, OS, and hardware information.  After retrieving this information, these functions format, and store the data in the calling Cylon object.
