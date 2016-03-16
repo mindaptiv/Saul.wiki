@@ -167,13 +167,6 @@ The HashSet is then converted into a String Array, and a loop is run on the cont
  * This method acts as an example for passing data from native code to Java.  This method will log to logcat when called on the Java side of the project.
 
 ##Saul.cpp
-###Test Examples
-* **JNIEXPORT jstring JNICALL Java-com_mindaptiv_saul_Cylon_stringFromJNI (JNIEnv* env, jobject obj)**
- * This method is an example of returning a new UTF string created in native code to the Java side of the project.
-
-* **JNIEXPORT jstring JNICALL Java_com_mindaptiv_saul_Cylon_stringTest(JNIEnv *env, jobject obj, jobject saul)**
- * This method is an example of retrieving data from a jobject (Java Object) and converting it to C++, then back to Java and returning the value to demonstrate two way conversion.
-
 ###Converters
 * **void GetJStringContent(JNIEnv* AEnv, jstring AStr, std::string &ARes)**
  * This method takes in a given jstring (Java String representation in native code) and C++ std::string and converts the jstring's contents to UTF Chars and stores them in the std::string.
@@ -199,9 +192,11 @@ The HashSet is then converted into a String Array, and a loop is run on the cont
 * **midiStruct buildMidi(JNIEnv *env, jobject midi)**
  * This method takes a given jobject (meant to be a Midi class object, otherwise the method will fail), then copy, convert and store all of the Midi's data into a native midiStruct.
 
-* **JNIEXPORT jboolean JNICALL Java_com_mindaptiv_saul_Cylon_isNativeConverted(JNIEnv* env, jobject obj)**
- * This method returns true to the Android side of the code and is used when the native code has completed conversion to notify the Java side of the code base that conversion is complete.
-
 * **JNIEXPORT jstring JNICALL Java_com_mindaptiv_saul_Cylon_buildCylon(JNIEnv* env, jobject obj, jobject saul)**
  * This method takes a given jobject (meant to be a Cylon class object, otherwise the method will fail), then copy, convert, and store all of the Cylon data into a native cylonStruct.  The method will finally return back to the Java side of the project with a String value based on the username field of the Cylon data that was passed over to signify that the conversion was successful.
 
+* **JNIEXPORT jstring JNICALL Java_com_mindaptiv_saul_Cylon_updateController(JNIEnv* env, jobject obj, jint controllerIndex, jobject controller)**
+ * This method is called on the Android side of the code and executes natively whenever a motion event or key event is fire for a tracked gamepad/controller for the current Cylon, IFF the Cylon has already been converted to a cylonStruct.  The code is almost identical to buildController(), in that it grabs the updated values of the Controller object and maps it to the appropriate controllerStruct's fields.
+
+* **void produceJniLog()**
+ * This method prints out the fields of the cylonStruct testCylon in Saul.cpp via the Android logging method.
