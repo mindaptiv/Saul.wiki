@@ -30,7 +30,7 @@
 * [struct storageStruct](github.com/mindaptiv/Saul/wiki/structures#struct-storageStruct)
 
 ###struct cylonStruct
-cylonStruct acts as a container for holding user profile information, system settings, and hardware specifications, and should be compatible with Foster, as well as any other libraries as part of [the Final Five project.](https://github.com/mindaptiv/Foster/wiki/About)
+cylonStruct acts as a container for holding user profile information, system settings, and hardware specifications, and should be compatible with Foster, as well as any other libraries as part of [the Centurion project.](https://github.com/mindaptiv/Foster/wiki/About)
 
 ####Variables
 ####Time
@@ -193,7 +193,9 @@ deviceStruct acts as a container for holding specific information for a detected
 * **uint32_t sensorsIndex**
  * _denotes the index of this struct's corresponding sensorStruct IFF its type is equal to 19, otherwise the value is defaulted to zero_
 * **uint32_t storageIndex**
- * _denotes the index of this struct's corresponding storageStruct IFF its type is equal to 17, otherwise the value is defaulted to zero_
+ * _denotes the index of this struct's corresponding storageStruct IFF its type is equal to 17, otherwise the value is defaulted to zero_ 
+* **uint32_t midiIndex**
+ * _denotes the index of this struct's corresponding midiStruct IFF its type is equal to 30, otherwise the value is defaulted to zero_
 * **uint32_t vendorID**
  * _denotes the vendor ID of the device, when available_
 
@@ -373,8 +375,53 @@ sensorStruct stores data specific to certain devices that are used as on-board o
 * **uint32_t isWakeUpSensor**
  * _Denotes if the given sensor is a wake up sensor, 1 for yes, 0 for no/unknown_
 
+###struct mididStruct
+midiStructs are native representations of data retrieved from the Android Midi class.
+
+####Variables
+####Parent
+* **struct deviceStruct superDevice**
+ * _The corresponding "parent" device of this MIDI device_
+
+####ID
+* **uint32_t id**
+ * _The id of the MIDI device_
+* **uint32_t type**
+ * _The type of MIDI device (bluetooth, usb, or virtual)_
+
+####Ports
+* **uint32_t inCount**
+ * _the number of input ports for the device_
+* **uint32_t outCount**
+ * _the number of output ports for the device_
+* **std:list<struct midiPortStruct> ports**
+ * _a list of port structures for the device_
+
+####Strings
+* **std::string vendorName**
+ * _the vendor name for the device_
+* **std::string productName**
+ * _the product name for the device_
+* **std::string deviceName**
+ * _the device name_
+* **std::string versionNumber**
+ * _the device version number_
+* **std::string serialNumber**
+ * _the serial number of the device_
+
+###midiPortStruct
+Represents a port for a MIDI device.
+
+####Variables
+* **std::string name**
+ * _the name of the device_
+* **uint32_t number**
+ * _the port number_
+* **uint32_t type**
+ * _the type (in or out) of port_
+
 ###struct mouseStruct
-mouseStruct stores a pooled set of data on the capabilities of all attached/detected mice, it is unused for the Saul portion of the Final Five project.
+mouseStruct stores a pooled set of data on the capabilities of all attached/detected mice, it is unused for the Saul portion of the Centurion project.
 
 ####Variables
 ####Parent
