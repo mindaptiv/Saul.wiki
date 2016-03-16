@@ -152,6 +152,8 @@ cylonStruct acts as a container for holding user profile information, system set
  * _doubly linked list filled with nodes of type storageStruct_
 * **std::list<struct sensorStruct> sensors**
  * _doubly linked list filled with nodes of type sensorsStruct_
+* **std::list<struct midiStruct> midiDevices**
+ * _doubly linked list filled with nodes of type midiStruct_
 * **struct mouseStruct mice**
  * _holds pooled metadata for all detected mice in a singular container_
 
