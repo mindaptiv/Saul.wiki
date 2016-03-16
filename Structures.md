@@ -28,6 +28,8 @@
  * [Properties](https://github.com/mindaptiv/Saul/wiki/Structures#properties)
 * [struct sensorStruct](github.com/mindaptiv/Saul/wiki/structures#struct-sensorstruct)
 * [struct storageStruct](github.com/mindaptiv/Saul/wiki/structures#struct-storageStruct)
+* [struct midiStruct](github.com/mindaptiv/Saul/wiki/structures#struct-midiStruct)
+* [struct midiPortStruct](github.com/mindaptiv/Saul/wiki/strucgtures#struct-midiPortStruct)
 
 ###struct cylonStruct
 cylonStruct acts as a container for holding user profile information, system settings, and hardware specifications, and should be compatible with Foster, as well as any other libraries as part of [the Centurion project.](https://github.com/mindaptiv/Foster/wiki/About)
