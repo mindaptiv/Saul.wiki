@@ -239,6 +239,8 @@ displayStruct holds additional information for a display device not normally fou
 ####Parent
 * **struct deviceStruct superDevice**
  * _The displayStruct's parent deviceStruct container_
+* **uint32_t deviceIndex**
+ * _The superDevice's index in detectedDevices_
 
 ####Rotation
 * **uint32_t rotationPreference**
@@ -302,6 +304,8 @@ controllerStruct acts as a container for holding specific information for a dete
 ####Parent
 * **struct deviceStruct superDevice**
  * _The corresponding deviceStruct for this controllerStruct_
+* **uint32_t deviceIndex**
+ * _The superDevice's index in detectedDevices_
 
 ####Player
 * **uint32_t userIndex**
@@ -332,6 +336,8 @@ storageStruct stores data specific to certain devices that are used for storage 
 ####Parent
 * **struct deviceStruct superDevice**
  * _The corresponding "parent" device for the storageStruct_
+* **uint32_t deviceIndex**
+ * _The superDevice's index in detectedDevices_
 
 ####Properties
 * **std::string path**
@@ -350,6 +356,8 @@ sensorStruct stores data specific to certain devices that are used as on-board o
 ####Parent
 * **struct deviceStruct superDevice**
  * _The corresponding "parent" device for the sensorStruct_
+* **uint32_t deviceIndex**
+ * _The superDevice's index in detectedDevices_
 
 ####Properties
 * **uint32_t minDelay**
@@ -386,6 +394,8 @@ midiStructs are native representations of data retrieved from the Android Midi c
 ####Parent
 * **struct deviceStruct superDevice**
  * _The corresponding "parent" device of this MIDI device_
+* **uint32_t deviceIndex**
+ * _The superDevice's index in detectedDevices_
 
 ####ID
 * **uint32_t id**
@@ -431,6 +441,8 @@ mouseStruct stores a pooled set of data on the capabilities of all attached/dete
 ####Parent
 * **struct deviceStruct superDevice**
  * _The corresponding "parent" deviceStruct for the mouseStruct_
+* **uint32_t deviceIndex**
+ * _The superDevice's index in detectedDevices_
 
 ####Properties
 * **uint32_t anyRightLeftSwapped**
@@ -484,6 +496,8 @@ The Cylon class is a Java translation of the native code cylonStruct.  All field
  * _flag for keeping track of if the user has either declined or granted location permission_
 * **public boolean logged**
  * _flag for keeping track of if the Cylon's contents have been logged yet or not_
+* **private boolean nativeConverted**
+ * _flag for keeping track of if the Cylon's contents have been converted to a cylonStruct yet or not_
 
 ###CpuFilter
 An inner class in Cylon's produceProcessorInfo() function.  Implements the FileFilter interface to help distinguish files that contain the pattern "cpu[0-9]+" within the provided filepath of its accept() method.  Return's true if the file name in a given directory matches, and false otherwise.
