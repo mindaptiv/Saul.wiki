@@ -156,6 +156,10 @@ The HashSet is then converted into a String Array, and a loop is run on the cont
 * **public Midi(MidiDeviceInfo info, Device superaDevice)**
  * This constructor builds a new Midi object using the Device and MidiDeviceInfo values.  The infoType, inCount, outCount, and ports fields are pulled directly from the info argument, while the String fields are grabbed using a Bundle object and the getProperties() method on the info argument.  
 
+* **public Midi()** 
+ * This constructor builds a dummy Midi object with default values and a dummy MidiPort in its ports list.
+
+
 #Native Code
 ##Native.c
 ###Test Examples
@@ -188,6 +192,14 @@ The HashSet is then converted into a String Array, and a loop is run on the cont
 
 * **sensorStruct buildSensor(JNIEnv* env, jobject sensor)**
  * This method takes a given jobject (meant to be a Sensor class object, otherwise the method will fail), then copy, convert, and store all of the Sensor data into a native sensorStruct.
+
+* **midiPortStruct buildMidiPort(JNIEnv *env, jobject midiPort)**
+ * This method takes a given jobject (meant to be a MidiPort class object, otherwise the method will fail), then copy, convert and store all of the MidiPort's data into a native midiPortStruct.
+
+* **midiStruct buildMidi(JNIEnv *env, jobject midi)**
+ * This method takes a given jobject (meant to be a Midi class object, otherwise the method will fail), then copy, convert and store all of the Midi's data into a native midiStruct.
+
+
 
 * **JNIEXPORT jstring JNICALL Java_com_mindaptiv_saul_Cylon_buildCylon(JNIEnv* env, jobject obj, jobject saul)**
  * This method takes a given jobject (meant to be a Cylon class object, otherwise the method will fail), then copy, convert, and store all of the Cylon data into a native cylonStruct.  The method will finally return back to the Java side of the project with a String value based on the username field of the Cylon data that was passed over to signify that the conversion was successful.
