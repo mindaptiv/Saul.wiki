@@ -199,7 +199,8 @@ The HashSet is then converted into a String Array, and a loop is run on the cont
 * **midiStruct buildMidi(JNIEnv *env, jobject midi)**
  * This method takes a given jobject (meant to be a Midi class object, otherwise the method will fail), then copy, convert and store all of the Midi's data into a native midiStruct.
 
-
+* **JNIEXPORT jboolean JNICALL Java_com_mindaptiv_saul_Cylon_isNativeConverted(JNIEnv* env, jobject obj)**
+ * This method returns true to the Android side of the code and is used when the native code has completed conversion to notify the Java side of the code base that conversion is complete.
 
 * **JNIEXPORT jstring JNICALL Java_com_mindaptiv_saul_Cylon_buildCylon(JNIEnv* env, jobject obj, jobject saul)**
  * This method takes a given jobject (meant to be a Cylon class object, otherwise the method will fail), then copy, convert, and store all of the Cylon data into a native cylonStruct.  The method will finally return back to the Java side of the project with a String value based on the username field of the Cylon data that was passed over to signify that the conversion was successful.
